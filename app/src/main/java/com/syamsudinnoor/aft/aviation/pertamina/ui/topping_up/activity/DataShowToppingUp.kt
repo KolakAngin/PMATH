@@ -103,5 +103,4 @@ class DataShowToppingUp : AppCompatActivity() {
         const val APP_NAME = "Detail Data"
     }
 
-
 }
