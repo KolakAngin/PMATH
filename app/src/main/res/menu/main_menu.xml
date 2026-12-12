@@ -7,18 +7,19 @@
         android:title="menu"
         app:showAsAction="ifRoom|collapseActionView"
         app:actionViewClass="androidx.appcompat.widget.SearchView"
-        />
+        app:iconTint="@color/white" />
 
     <item
         android:id="@+id/about_item"
         android:icon="@drawable/ic_privacy_policy"
         android:title="info"
         app:showAsAction="ifRoom|collapseActionView"
-        />
+        app:iconTint="@color/white" />
 
     <item
         android:id="@+id/logout_item"
         android:icon="@drawable/ic_logout"
         android:title="logout"
-        app:showAsAction="ifRoom|collapseActionView"/>
+        app:showAsAction="ifRoom|collapseActionView"
+        app:iconTint="@color/white" />
 </menu>

@@ -211,16 +211,9 @@ class KonsinyasiFragment : Fragment() {
         minutePicker.minValue = 0
         minutePicker.maxValue = 60
 
-        val titleView = TextView(requireContext()).apply {
-            text = "Total Waktu Pengisian"
-            gravity = Gravity.CENTER
-            setPadding(32, 32, 32, 32)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
-            setTypeface(typeface, Typeface.BOLD)
-        }
 
-        AlertDialog.Builder(context)
-            .setCustomTitle(titleView)
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
+            .setTitle("Total Waktu Pengisian")
             .setView(dialogView)
             .setPositiveButton("OK"){_,_ ->
 
@@ -242,7 +235,7 @@ class KonsinyasiFragment : Fragment() {
                 }
 
             }
-            .setNegativeButton("Cancel",null)
+            .setNegativeButton("Batal",null)
             .show()
 
     }

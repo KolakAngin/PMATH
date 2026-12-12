@@ -1,23 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.topping_up.activity.DataShowToppingUp">
-
+    tools:context=".ui.topping_up.activity.DataShowToppingUp"
+    android:background="@color/pmath_background">
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/appBarLayout"
         app:layout_constraintStart_toStartOf="parent"
-        android:background="@color/colorPrimary"
+        android:background="@drawable/pmath_header"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toStartOf="parent"
-        android:fitsSystemWindows="true"
-        >
-
+        app:layout_constraintEnd_toStartOf="parent">
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/topAppBar"
             app:titleTextColor="@color/white"
@@ -26,386 +24,398 @@
             android:layout_height="?attr/actionBarSize"
             app:iconTint="@color/white"
             app:menu="@menu/update_menu"
-            app:title="@string/app_name" />
+            app:title="@string/app_name"
+            app:popupTheme="@style/ThemeOverlay.MyPopUpTheme"
+            android:theme="@style/ThemeOverlay.Pmath.AppBar" />
     </com.google.android.material.appbar.AppBarLayout>
-
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/appBarLayout"
-        app:layout_constraintBottom_toBottomOf="parent">
-
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:fillViewport="true"
+        android:clipToPadding="false">
         <TableLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
+            android:layout_height="wrap_content"
+            android:shrinkColumns="0,1"
+            android:stretchColumns="1">
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_1_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Tanggal"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_1_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_2_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Jam Hidup Pompa"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_2_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_3_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Jam Mati Pompa"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_3_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
-
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_4_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Durasi"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_4_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_5_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="SNR"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_5_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_6_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Sisa Dipping"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_6_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_7_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Sales REF"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_7_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_8_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Jumlah Topping"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_8_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_9_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Hasil Dipstik"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_9_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_10_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Mesin"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_10_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_11_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Totalisator Awal"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_11_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_12_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Totalisator Akhir"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_12_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_13_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Tanki"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_13_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_14_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Paraf"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_14_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/row_15_header"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/pmath_label_size"
                     android:text="Catatan"
                     android:gravity="start"
-                    android:padding="10dp"
-                    android:textStyle="bold"/>
+                    android:padding="8dp"
+                    android:textStyle="normal"
+                    android:textColor="@color/pmath_text_secondary" />
                 <TextView
                     android:id="@+id/row_15_body"
                     android:gravity="start"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:padding="10dp"
+                    android:textSize="@dimen/pmath_body_size"
+                    android:padding="8dp"
                     android:layout_weight="1"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text" />
             </TableRow>
-
         </TableLayout>
-
-
     </ScrollView>
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>

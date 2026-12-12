@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
@@ -45,6 +47,7 @@ class DensityActivity : AppCompatActivity() {
         //enableEdgeToEdge()
         binding = ActivityDensityBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = android.graphics.Color.TRANSPARENT

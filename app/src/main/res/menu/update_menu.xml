@@ -6,7 +6,7 @@
         android:title="Update"
         android:id="@+id/update_data"
         android:icon="@drawable/ic_update"
-        android:iconTint="@color/white"
-        app:showAsAction="always"/>
+        app:showAsAction="always"
+        app:iconTint="@color/white" />
 
 </menu>

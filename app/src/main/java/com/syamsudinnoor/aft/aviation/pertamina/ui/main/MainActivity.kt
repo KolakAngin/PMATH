@@ -1,10 +1,14 @@
     package com.syamsudinnoor.aft.aviation.pertamina.ui.main
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
+
     import android.app.Dialog
+    import android.view.View
+    import com.syamsudinnoor.aft.aviation.pertamina.ui.density.quality_control.activity_holder.BridgerQualityControlActivity
+    import com.syamsudinnoor.aft.aviation.pertamina.ui.density.volume_control.activity_holder.VolumeControlActivity
     import android.content.Intent
     import android.os.Bundle
-    import android.text.SpannableString
-    import android.text.style.ForegroundColorSpan
     import android.view.Menu
     import android.view.MenuItem
     import android.view.Window
@@ -46,12 +50,16 @@
     class MainActivity : AppCompatActivity() {
         private lateinit var binding: ActivityMainBinding
         private lateinit var menuAdapter: MainAdapter
+        private var selectedSection = R.id.nav_home
+        private var searchQuery = ""
         private val mainViewModel: MainLoginViewModel by viewModels()
 
         override fun onCreate(savedInstanceState: Bundle?) {
             // 1. Install Splash Screen
             val splashScreen = installSplashScreen()
             super.onCreate(savedInstanceState)
+            selectedSection = savedInstanceState?.getInt("PMATH_SECTION", R.id.nav_home) ?: R.id.nav_home
+            searchQuery = savedInstanceState?.getString("PMATH_SEARCH").orEmpty()
             setupMainActivityUI()
 
             // 2. Tahan Splash Screen selama ViewModel melakukan pengecekan
@@ -79,6 +87,7 @@
         private fun setupMainActivityUI() {
             binding = ActivityMainBinding.inflate(layoutInflater)
             setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
             WindowCompat.setDecorFitsSystemWindows(window, false)
             window.statusBarColor = android.graphics.Color.TRANSPARENT
@@ -101,6 +110,9 @@
             binding.rvHolder.adapter = menuAdapter
             menuAdapter.adapterPassItemCallback { itemMenu ->
                 when(itemMenu.name){
+                    "Riwayat Quality Control" -> startActivity(Intent(this, BridgerQualityControlActivity::class.java).putExtra("DETAIL_INDEX", 1))
+                    "Riwayat Volume Control" -> startActivity(Intent(this, VolumeControlActivity::class.java).putExtra("DETAIL_INDEX", 1))
+                    "Riwayat Topping Up" -> startActivity(Intent(this, ToppingUpActivity::class.java).putExtra("DETAIL_INDEX", 1))
                     "Penerimaan Bridger" -> {
                         val intent = Intent(this, DensityActivity::class.java)
                         intent.putExtra(DensityActivity.APP_NAME, itemMenu.name)
@@ -149,11 +161,27 @@
             }
             setSupportActionBar(binding.topAppBar)
             binding.rvHolder.setHasFixedSize(true)
-            binding.rvHolder.layoutManager = GridLayoutManager(this, 2)
+            val columns = resources.getInteger(R.integer.pmath_menu_columns)
+            binding.rvHolder.layoutManager = GridLayoutManager(this, columns).apply {
+                spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+                    override fun getSpanSize(position: Int): Int = when {
+                        menuAdapter.isFeatured(position) -> columns
+                        menuAdapter.usesFullRow(position) -> if (columns > 2) 2 else columns
+                        else -> 1
+                    }
+                }
+            }
+            binding.mainNavigation.setOnItemSelectedListener { item ->
+                selectedSection = item.itemId
+                filteredList(searchQuery)
+                true
+            }
+            binding.mainNavigation.selectedItemId = selectedSection
+            filteredList(searchQuery)
         }
 
         private fun settingDialog(massage: String){
-            val dialog = Dialog(this)
+            val dialog = PmathDialog(this)
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog.setCancelable(false)
             dialog.setContentView(R.layout.costum_delete_quality_control)
@@ -200,7 +228,11 @@
         override fun onCreateOptionsMenu(menu: Menu?): Boolean {
             menuInflater.inflate(R.menu.main_menu,menu)
             val searchMenu = menu?.findItem(R.id.search_item)
-            val searchView = searchMenu?.actionView as? SearchView
+            val searchView = searchMenu?.let { item ->
+                SearchView(androidx.appcompat.view.ContextThemeWrapper(
+                    this, R.style.ThemeOverlay_Pmath_AppBar
+                )).also { item.actionView = it }
+            }
             searchView?.queryHint = resources.getString(R.string.search_hint)
             searchView?.isSubmitButtonEnabled = true
             val c = object : SearchView.OnQueryTextListener{
@@ -215,19 +247,10 @@
 
             }
             searchView?.setOnQueryTextListener(c)
-
-            if (menu != null){
-                for(i in 0..menu.size - 1){
-                    val menuItem = menu[i]
-                    val spannable = SpannableString(menuItem.title.toString())
-                    spannable.setSpan(ForegroundColorSpan(resources.getColor(R.color.black)),
-                        0,
-                        spannable.length,
-                        0)
-
-                    menuItem.title = spannable
-
-                }
+            if (searchQuery.isNotEmpty()) {
+                searchMenu?.expandActionView()
+                searchView?.setQuery(searchQuery, false)
+                searchView?.clearFocus()
             }
 
             return true
@@ -257,17 +280,30 @@
         }
 
         private fun filteredList(newText: String?) {
-            val filteredList = ArrayList<ItemMenu>()
-            if (newText != null){
-                for (i in getItemMenu()){
-                    if (i.name.lowercase().contains(newText.lowercase())){
-                        filteredList.add(i)
-                    }
-                }
-
-                if (!filteredList.isEmpty()){
-                    menuAdapter.setFilteredList(filteredList)
-                }
+            searchQuery = newText.orEmpty()
+            val operational = setOf("Penerimaan Bridger", "Cek Stock", "Topping Up Refueller", "Aircraft Fuel Remain")
+            val menus = when (selectedSection) {
+                R.id.nav_history -> arrayListOf(
+                    ItemMenu("Riwayat Quality Control", R.drawable.qc_icon),
+                    ItemMenu("Riwayat Volume Control", R.drawable.ic_volume_control),
+                    ItemMenu("Riwayat Topping Up", R.drawable.refeuller_truck)
+                )
+                R.id.nav_tools -> ArrayList(getItemMenu().filter { it.name !in operational })
+                else -> getItemMenu()
             }
+            val filtered = ArrayList(menus.filter { it.name.contains(searchQuery, ignoreCase = true) })
+            menuAdapter.setFilteredList(filtered)
+            binding.homeEmpty.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
+            binding.homeSectionTitle.setText(when (selectedSection) {
+                R.id.nav_history -> R.string.pmath_history_section
+                R.id.nav_tools -> R.string.pmath_tools_section
+                else -> R.string.pmath_home_section
+            })
+        }
+
+        override fun onSaveInstanceState(outState: Bundle) {
+            outState.putInt("PMATH_SECTION", selectedSection)
+            outState.putString("PMATH_SEARCH", searchQuery)
+            super.onSaveInstanceState(outState)
         }
     }

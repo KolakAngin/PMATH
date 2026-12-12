@@ -1,277 +1,346 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.topping_up.fragment.KonsinyasiFragment">
-
+    tools:context=".ui.topping_up.fragment.KonsinyasiFragment"
+    android:background="@color/pmath_background">
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
-
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:fillViewport="true"
+        android:clipToPadding="false">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
+            android:layout_margin="@dimen/pmath_page_margin"
             android:orientation="vertical">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Paraf / Name Sign"
-                android:gravity="left"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="15dp"
-                android:layout_marginTop="10dp">
-
-                <AutoCompleteTextView
-                    android:id="@+id/spinner_operator_name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Name Sign"
-                    android:inputType="textCapWords"/>
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="No. Bridger"
-                android:gravity="left"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_nomor_bridger"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Masukan Nomor Bridger"
-                    android:inputType="textCapWords" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Jumlah Konsinyasi (Dalam Liter)"
-                android:gravity="left"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_topping_volume"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Masukan Jumlah Konsinyasi"
-                    android:inputType="numberDecimal" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Totalisator"
-                android:gravity="left"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_totalisator_awal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Totalisator Awal"
-                    android:inputType="textCapWords" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_totalisator_akhir"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Totalisator Akhir"
-                    android:inputType="textCapWords" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Jam Ops Pompa"
-                android:gravity="left"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="15dp"
-                android:orientation="horizontal">
-
-                <Button
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:id="@+id/button_start_time"
-                    style="@style/Widget.Material3.MaterialTimePicker.Button"
-                    android:text="Start Time"
-                    android:layout_marginEnd="10dp"
-                    android:foreground="?attr/selectableItemBackground"/>
-
-                <Button
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:id="@+id/button_minute"
-                    style="@style/Widget.Material3.MaterialTimePicker.Button"
-                    android:text="Minute"
-                    android:layout_marginEnd="10dp"
-                    android:foreground="?attr/selectableItemBackground"/>
-
+                android:orientation="vertical"
+                android:padding="@dimen/pmath_card_padding"
+                android:background="@drawable/pmath_surface_card"
+                android:layout_marginBottom="@dimen/pmath_section_gap">
                 <TextView
-                    android:id="@+id/time_end"
                     android:layout_width="match_parent"
-                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:textSize="30dp"
-                    android:gravity="center"
-                    android:text="--:--"/>
-
+                    android:text="Paraf / Name Sign"
+                    android:textSize="@dimen/pmath_section_size"
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text"
+                    android:layout_marginBottom="12dp" />
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Pmath.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    android:layout_marginTop="@dimen/pmath_field_gap">
+                    <AutoCompleteTextView
+                        android:id="@+id/spinner_operator_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Name Sign"
+                        android:inputType="textCapWords"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
-
-
-
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Dari Tanki"
-                android:gravity="left"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                android:layout_width="match_parent"
-                android:layout_marginBottom="15dp"
-                android:layout_height="wrap_content">
-
-                <AutoCompleteTextView
-                    android:id="@+id/spinner_tank_qc"
+                android:orientation="vertical"
+                android:padding="@dimen/pmath_card_padding"
+                android:background="@drawable/pmath_surface_card"
+                android:layout_marginBottom="@dimen/pmath_section_gap">
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Tangki"
-                    android:inputType="textCapWords"/>
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="15dp">
-
-                <AutoCompleteTextView
-                    android:id="@+id/spinner_m"
+                    android:text="No. Bridger"
+                    android:textSize="@dimen/pmath_section_size"
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text"
+                    android:layout_marginBottom="12dp" />
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Pompa"
-                    android:inputType="textCapWords"/>
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
+                    android:layout_marginTop="@dimen/pmath_field_gap"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_nomor_bridger"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Masukan Nomor Bridger"
+                        android:inputType="textCapWords"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Dipping Setelah Topping"
-                android:gravity="left"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_dipping_after_topping"
+                android:orientation="vertical"
+                android:padding="@dimen/pmath_card_padding"
+                android:background="@drawable/pmath_surface_card"
+                android:layout_marginBottom="@dimen/pmath_section_gap">
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Dipping Setelah Topping"
-                    android:inputType="numberDecimal" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_catatan"
+                    android:text="Jumlah Konsinyasi (Dalam Liter)"
+                    android:textSize="@dimen/pmath_section_size"
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text"
+                    android:layout_marginBottom="12dp" />
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="catatan (Opsional)"
-                    android:inputType="textCapWords" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-
-
-            <Button
-                android:background="@drawable/radio_selected_tangki"
-                android:id="@+id/buttonSave"
-                android:enabled="true"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_topping_volume"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Masukan Jumlah Konsinyasi"
+                        android:inputType="numberDecimal"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginStart="5dp"
-                android:layout_marginBottom="50dp"
-                android:layout_weight="1"
-                android:text="Simpan Data" />
-
-
+                android:orientation="vertical"
+                android:padding="@dimen/pmath_card_padding"
+                android:background="@drawable/pmath_surface_card"
+                android:layout_marginBottom="@dimen/pmath_section_gap">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Totalisator"
+                    android:textSize="@dimen/pmath_section_size"
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text"
+                    android:layout_marginBottom="12dp" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/pmath_field_gap"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_totalisator_awal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Totalisator Awal"
+                        android:inputType="textCapWords"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/pmath_field_gap"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_totalisator_akhir"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Totalisator Akhir"
+                        android:inputType="textCapWords"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/pmath_card_padding"
+                android:background="@drawable/pmath_surface_card"
+                android:layout_marginBottom="@dimen/pmath_section_gap">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Jam Ops Pompa"
+                    android:textSize="@dimen/pmath_section_size"
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text"
+                    android:layout_marginBottom="12dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pmath_pump_start_label"
+                        android:textSize="14sp"
+                        android:textColor="@color/pmath_text_secondary" />
+                    <Button
+                        android:id="@+id/button_start_time"
+                        style="@style/Widget.Pmath.Button.Outlined"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:minHeight="52dp"
+                        android:text="@string/pmath_pump_select_start"
+                        android:textAllCaps="false" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/pmath_pump_duration_label"
+                        android:textSize="14sp"
+                        android:textColor="@color/pmath_text_secondary" />
+                    <Button
+                        android:id="@+id/button_minute"
+                        style="@style/Widget.Pmath.Button.Outlined"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:minHeight="52dp"
+                        android:text="@string/pmath_pump_select_duration"
+                        android:textAllCaps="false" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/pmath_pump_end_label"
+                        android:textSize="14sp"
+                        android:textColor="@color/pmath_text_secondary" />
+                    <TextView
+                        android:id="@+id/time_end"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:minHeight="48dp"
+                        android:padding="12dp"
+                        android:background="@color/pmath_blue_container"
+                        android:gravity="center_vertical"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorSecondary"
+                        android:text="--:--" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/pmath_card_padding"
+                android:background="@drawable/pmath_surface_card"
+                android:layout_marginBottom="@dimen/pmath_section_gap">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Dari Tanki"
+                    android:textSize="@dimen/pmath_section_size"
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text"
+                    android:layout_marginBottom="12dp" />
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Pmath.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    android:layout_height="wrap_content">
+                    <AutoCompleteTextView
+                        android:id="@+id/spinner_tank_qc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Tangki"
+                        android:inputType="textCapWords"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Pmath.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/pmath_field_gap">
+                    <AutoCompleteTextView
+                        android:id="@+id/spinner_m"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Pompa"
+                        android:inputType="textCapWords"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/pmath_card_padding"
+                android:background="@drawable/pmath_surface_card"
+                android:layout_marginBottom="@dimen/pmath_section_gap">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Dipping Setelah Topping"
+                    android:textSize="@dimen/pmath_section_size"
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text"
+                    android:layout_marginBottom="12dp" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/pmath_field_gap"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_dipping_after_topping"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Dipping Setelah Topping"
+                        android:inputType="numberDecimal"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/pmath_field_gap"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_catatan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="catatan (Opsional)"
+                        android:inputType="textCapWords"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <Button
+                    android:id="@+id/buttonSave"
+                    android:enabled="true"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginBottom="50dp"
+                    android:text="Simpan Data"
+                    style="@style/Widget.Pmath.Button"
+                    android:textAllCaps="false"
+                    android:minHeight="52dp" />
+            </LinearLayout>
         </LinearLayout>
-
     </ScrollView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

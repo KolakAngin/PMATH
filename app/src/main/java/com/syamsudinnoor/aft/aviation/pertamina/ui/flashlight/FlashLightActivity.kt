@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.flashlight
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -40,6 +42,7 @@ class FlashLightActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFlashLightBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = Color.TRANSPARENT

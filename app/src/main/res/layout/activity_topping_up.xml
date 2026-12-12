@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.dipping_tank.DippingTankActivity">
-
-
+    tools:context=".ui.dipping_tank.DippingTankActivity"
+    android:background="@color/pmath_background">
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/appBarLayout"
         app:layout_constraintStart_toStartOf="parent"
-        android:background="@color/colorPrimary"
-        android:fitsSystemWindows="true"
+        android:background="@drawable/pmath_header"
         app:layout_constraintTop_toTopOf="parent">
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/topAppBar"
@@ -24,29 +23,27 @@
             android:layout_height="?attr/actionBarSize"
             app:iconTint="@color/white"
             app:menu="@menu/help_menu"
-            app:title="@string/app_name" />
+            app:title="@string/app_name"
+            app:popupTheme="@style/ThemeOverlay.MyPopUpTheme"
+            android:theme="@style/ThemeOverlay.Pmath.AppBar" />
     </com.google.android.material.appbar.AppBarLayout>
-
     <com.google.android.material.tabs.TabLayout
         android:layout_width="match_parent"
-        app:tabIndicatorFullWidth="true"
-        android:layout_height="50dp"
-        app:tabMode="fixed"
+        android:layout_height="56dp"
+        app:tabMode="scrollable"
         app:layout_constraintTop_toBottomOf="@id/appBarLayout"
-        android:background="?attr/colorOnPrimary"
-        app:tabTextColor="@android:color/darker_gray"
-        app:tabIndicatorGravity="stretch"
-        app:tabIndicator="@drawable/tab_indicator_shape"
-        app:tabIndicatorColor="@null"
+        android:background="@color/colorPrimary"
+        app:tabTextColor="#D9EBF7"
+        app:tabIndicatorColor="@color/white"
         app:tabIndicatorAnimationMode="linear"
-        app:tabSelectedTextColor="@android:color/white"
-        android:id="@+id/tabs"/>
-
+        app:tabSelectedTextColor="@color/white"
+        android:id="@+id/tabs"
+        style="@style/Widget.Pmath.Tabs"
+        app:tabGravity="center" />
     <androidx.viewpager2.widget.ViewPager2
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tabs"
-        android:id="@+id/view_pager"/>
-
+        android:id="@+id/view_pager" />
 </androidx.constraintlayout.widget.ConstraintLayout>

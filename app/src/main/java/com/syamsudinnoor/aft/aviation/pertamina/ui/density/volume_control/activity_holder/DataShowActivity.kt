@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density.volume_control.activity_holder
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -38,6 +40,7 @@ class DataShowActivity : AppCompatActivity() {
 
 
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
         updateData = if (Build.VERSION.SDK_INT >= 33) {
             intent.getParcelableExtra("DATA", AnalisaVolumeControlWithDetail::class.java)
         }else{
@@ -72,6 +75,15 @@ class DataShowActivity : AppCompatActivity() {
         binding.row9Body.text = data.analisaVolumeControl.sopir_bridger_1 ?: ""
         binding.row10Body.text = data.analisaVolumeControl.sopir_bridger_2 ?: ""
         binding.row11Body.text = data.analisaVolumeControl.catatan ?: ""
+        val seals = data.analisaVolumeControl.segel.values()
+        binding.sealSummary.root.visibility = if (seals.any { !it.isNullOrBlank() }) {
+            android.view.View.VISIBLE
+        } else {
+            android.view.View.GONE
+        }
+        com.syamsudinnoor.aft.aviation.pertamina.ui.density.volume_control.seal.populateSealRows(
+            binding.sealSummary.sealSummaryRows, seals
+        )
     }
 
 

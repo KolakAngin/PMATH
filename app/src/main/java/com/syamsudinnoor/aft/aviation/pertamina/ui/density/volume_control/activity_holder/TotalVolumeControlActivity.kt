@@ -1,5 +1,8 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density.volume_control.activity_holder
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
+
 import android.app.Dialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -55,6 +58,7 @@ class TotalVolumeControlActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityTotalVolumeControlBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = Color.TRANSPARENT
@@ -99,7 +103,7 @@ class TotalVolumeControlActivity : AppCompatActivity() {
 
 
 
-        val dialog = Dialog(this)
+        val dialog = PmathDialog(this)
 
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
@@ -158,14 +162,7 @@ class TotalVolumeControlActivity : AppCompatActivity() {
 
         dialog.show()
 
-        dialog.window?.apply {
-            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-
-            val margin = (24 * context.resources.displayMetrics.density).toInt()
-            setBackgroundDrawable(
-                InsetDrawable(Color.TRANSPARENT.toDrawable(),margin)
-            )
-        }
+        // PmathDialog applies the shared phone/tablet width and surface.
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

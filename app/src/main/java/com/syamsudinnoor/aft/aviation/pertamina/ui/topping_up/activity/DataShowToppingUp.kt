@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.topping_up.activity
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -34,6 +36,7 @@ class DataShowToppingUp : AppCompatActivity() {
 
         setSupportActionBar(binding.topAppBar)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         reportData = if (Build.VERSION.SDK_INT >= 33){
             intent.getParcelableExtra(APP_NAME, ToppingUp::class.java)
@@ -102,6 +105,5 @@ class DataShowToppingUp : AppCompatActivity() {
     companion object{
         const val APP_NAME = "Detail Data"
     }
-
 
 }

@@ -14,9 +14,9 @@
     <color name="colorPrimarylighter">#2196F3</color>
 
 
-    <color name="warning_1">#DEE76A75</color>
-    <color name="warning_2">#DEE7E56A</color>
-    <color name="warning_3">#DE72E76A</color>
+    <color name="warning_1">@color/pmath_error_container</color>
+    <color name="warning_2">@color/pmath_warning_container</color>
+    <color name="warning_3">@color/pmath_success_container</color>
 
 
     <color name="purple_200">#0F9D58</color>

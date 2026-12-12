@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.topping_up.activity
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.content.Intent
 import android.graphics.Color
 import android.os.Build
@@ -24,6 +26,7 @@ class ToppingUpEditData : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityToppingUpEditDataBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = Color.TRANSPARENT

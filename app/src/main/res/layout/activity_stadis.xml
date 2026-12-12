@@ -1,285 +1,283 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.stadis.StadisActivity">
-
-
+    tools:context=".ui.stadis.StadisActivity"
+    android:background="@color/pmath_background">
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/colorPrimary"
-        app:layout_constraintTop_toTopOf="parent"
-        android:fitsSystemWindows="true">
-
+        android:background="@drawable/pmath_header"
+        app:layout_constraintTop_toTopOf="parent">
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/topAppBar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title="Calculator Dopping Stadis"
-            app:titleTextColor="@android:color/white"
-            app:navigationIconTint="@android:color/white"/>
+            app:titleTextColor="@color/white"
+            app:navigationIconTint="@color/white"
+            app:popupTheme="@style/ThemeOverlay.MyPopUpTheme"
+            android:theme="@style/ThemeOverlay.Pmath.AppBar" />
     </com.google.android.material.appbar.AppBarLayout>
-
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/appBarLayout"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:fillViewport="true"
+        android:clipToPadding="false">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="10dp"
-            android:paddingBottom="20dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="FQC AND QUALITY BEFORE TRANSFER"
-                android:gravity="center"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Source Tank"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="10dp"/>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-
-
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_source_volume_liter"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Volume (Liters)"
-                    android:inputType="numberDecimal" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_source_density_observed"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Density Observed"
-                    android:inputType="numberDecimal" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-
-
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_source_temperature"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Temperature"
-                    android:inputType="numberDecimal" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-
-
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_source_electrical_conductivity"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Electrical Conductivity"
-                    android:inputType="numberDecimal" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Destination Tank"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="10dp"/>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-
-
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_destination_volume_liter"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Volume (Liters)"
-                    android:inputType="numberDecimal" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_destination_density_observed"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Density Observed"
-                    android:inputType="numberDecimal" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_destination_temperature"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Temperature"
-                    android:inputType="numberDecimal" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-
-
-                android:layout_marginBottom="15dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_destination_electrical_conductivity"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Electrical Conductivity"
-                    android:inputType="numberDecimal" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <Button
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/button_hitung"
-                android:foreground="?attr/selectableItemBackground"
-                android:background="@drawable/radio_normal"
-                android:text="Hitung"/>
-
-            <include
-                android:id="@+id/card_view_status_dopping"
-                layout="@layout/card_view_holder" />
-
-
+            android:paddingBottom="20dp"
+            android:layout_margin="@dimen/pmath_page_margin">
             <LinearLayout
-                android:id="@+id/ln_holder"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:gravity="center"
-                android:layout_gravity="center"
                 android:orientation="vertical"
-                tools:visibility="visible">
-
+                android:padding="@dimen/pmath_card_padding"
+                android:background="@drawable/pmath_surface_card"
+                android:layout_marginBottom="@dimen/pmath_section_gap">
                 <TextView
-                    android:visibility="gone"
-                    android:id="@+id/txt_target_cu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Dopping Stadis"
-                    android:textSize="20sp"
+                    android:text="Source Tank"
+                    android:textSize="@dimen/pmath_section_size"
                     android:textStyle="bold"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="10dp"/>
-
+                    android:textColor="@color/pmath_text"
+                    android:layout_marginBottom="12dp" />
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="15dp">
-
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edit_volume_liter_stadis"
-                        tools:visibility="visible"
+                        android:id="@+id/edit_source_volume_liter"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Estimasi Volume (Liter)"
-                        android:inputType="numberDecimal" />
-
+                        android:hint="Volume (Liters)"
+                        android:inputType="numberDecimal"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
                 </com.google.android.material.textfield.TextInputLayout>
-
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="15dp">
-
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edit_target_cu"
+                        android:id="@+id/edit_source_density_observed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Density Observed"
+                        android:inputType="numberDecimal"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_source_temperature"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Temperature"
+                        android:inputType="numberDecimal"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_source_electrical_conductivity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Electrical Conductivity"
+                        android:inputType="numberDecimal"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/pmath_card_padding"
+                android:background="@drawable/pmath_surface_card"
+                android:layout_marginBottom="@dimen/pmath_section_gap">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Destination Tank"
+                    android:textSize="@dimen/pmath_section_size"
+                    android:textStyle="bold"
+                    android:textColor="@color/pmath_text"
+                    android:layout_marginBottom="12dp" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_destination_volume_liter"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Volume (Liters)"
+                        android:inputType="numberDecimal"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_destination_density_observed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Density Observed"
+                        android:inputType="numberDecimal"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_destination_temperature"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Temperature"
+                        android:inputType="numberDecimal"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/pmath_field_gap"
+                    style="@style/Widget.Pmath.Input">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_destination_electrical_conductivity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Electrical Conductivity"
+                        android:inputType="numberDecimal"
+                        android:textSize="@dimen/pmath_body_size"
+                        android:minHeight="56dp"
+                        android:textColor="@color/pmath_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <Button
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/button_hitung"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:text="Hitung"
+                    style="@style/Widget.Pmath.Button"
+                    android:textAllCaps="false"
+                    android:minHeight="52dp" />
+                <include
+                    android:id="@+id/card_view_status_dopping"
+                    layout="@layout/card_view_holder" />
+                <LinearLayout
+                    android:id="@+id/ln_holder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:gravity="center"
+                    android:layout_gravity="center"
+                    android:orientation="vertical"
+                    tools:visibility="visible">
+                    <TextView
+                        android:visibility="gone"
+                        android:id="@+id/txt_target_cu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Dopping Stadis"
+                        android:textSize="@dimen/pmath_section_size"
+                        android:textStyle="bold"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="10dp" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/pmath_field_gap"
+                        style="@style/Widget.Pmath.Input">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/edit_volume_liter_stadis"
+                            tools:visibility="visible"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Estimasi Volume (Liter)"
+                            android:inputType="numberDecimal"
+                            android:textSize="@dimen/pmath_body_size"
+                            android:minHeight="56dp"
+                            android:textColor="@color/pmath_text" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/pmath_field_gap"
+                        style="@style/Widget.Pmath.Input">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/edit_target_cu"
+                            android:visibility="gone"
+                            tools:visibility="visible"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Target CU"
+                            android:inputType="numberDecimal"
+                            android:textSize="@dimen/pmath_body_size"
+                            android:minHeight="56dp"
+                            android:textColor="@color/pmath_text" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <Button
                         android:visibility="gone"
                         tools:visibility="visible"
+                        android:foreground="?attr/selectableItemBackground"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Target CU"
-                        android:inputType="numberDecimal" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <Button
-                    android:visibility="gone"
-                    tools:visibility="visible"
-                    android:foreground="?attr/selectableItemBackground"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/button_hitung_CU"
-                    android:background="@drawable/radio_normal"
-                    android:text="Lihat Hasil"/>
-
-                <include
-                    tools:visibility = "visible"
-                    android:visibility="gone"
-                    android:id="@+id/card_view_kebutuhan_dopping"
-                    layout="@layout/card_view_holder" />
-
-                <include
-                    tools:visibility = "visible"
-                    android:visibility="gone"
-                    android:id="@+id/card_view_result_kebutuhan_dopping"
-                    layout="@layout/card_view_holder" />
-
+                        android:id="@+id/button_hitung_CU"
+                        android:text="Lihat Hasil"
+                        style="@style/Widget.Pmath.Button"
+                        android:textAllCaps="false"
+                        android:minHeight="52dp" />
+                    <include
+                        tools:visibility="visible"
+                        android:visibility="gone"
+                        android:id="@+id/card_view_kebutuhan_dopping"
+                        layout="@layout/card_view_holder" />
+                    <include
+                        tools:visibility="visible"
+                        android:visibility="gone"
+                        android:id="@+id/card_view_result_kebutuhan_dopping"
+                        layout="@layout/card_view_holder" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

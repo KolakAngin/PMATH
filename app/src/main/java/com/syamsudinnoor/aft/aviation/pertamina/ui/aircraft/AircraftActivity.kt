@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.aircraft
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.graphics.text.LineBreaker
 import android.os.Build
 import android.os.Bundle
@@ -31,6 +33,7 @@ class AircraftActivity : AppCompatActivity() {
         //enableEdgeToEdge()
         binding = ActivityAircraftBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = android.graphics.Color.TRANSPARENT
@@ -60,6 +63,7 @@ class AircraftActivity : AppCompatActivity() {
     }
 
     private fun calculateAircraft() {
+
         binding.textViewResult.visibility = View.VISIBLE
         binding.imgResultIcon.visibility = View.GONE
 

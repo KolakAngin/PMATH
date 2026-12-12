@@ -3,6 +3,7 @@ package com.syamsudinnoor.aft.aviation.pertamina.ui.density.quality_control.frag
 import android.content.Context.INPUT_METHOD_SERVICE
 import android.os.Build
 import android.os.Bundle
+import android.os.Debug
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -35,7 +36,10 @@ import kotlin.toString
 class QualityControlFragment : Fragment() {
 
     private var _binding : FragmentQualityControlBinding? = null
-    private val binding get() = _binding!!
+    private val binding get(): FragmentQualityControlBinding {
+        return _binding!!
+    }
+
     private val viewModel: DensityViewModel by viewModels {
         val database = SnoorRoomDatabase.getDatabase(requireContext())
         val repository = SNoorRepository(database.sNoorDao())
@@ -331,6 +335,7 @@ class QualityControlFragment : Fragment() {
 
         viewModel.densityResultDoc.observe(viewLifecycleOwner){
             binding.editResultDensityRecDoc.setText(it?.result.toString())
+            resultDensityDocument = it?.result
         }
     }
 
@@ -415,6 +420,7 @@ class QualityControlFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+
 
     companion object{
 

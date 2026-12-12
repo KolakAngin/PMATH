@@ -1,44 +1,42 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.PMATH" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="Theme.Pmath.Light" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/colorSecondary</item>
-        <item name="colorOnSecondary">@color/colorOnSecondary</item>
+        <item name="colorOnSecondary">@color/white</item>
         <item name="colorTertiary">@color/colorTernary</item>
-        <item name="colorOnTertiary">@color/colorOnTernary</item>
-        <item name="iconTint">@color/colorOnPrimary</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/pmath_blue_container</item>
+        <item name="colorOnPrimaryContainer">@color/colorSecondary</item>
+        <item name="colorSurface">@color/pmath_surface</item>
+        <item name="colorOnSurface">@color/pmath_text</item>
+        <item name="colorOnSurfaceVariant">@color/pmath_text_secondary</item>
+        <item name="android:colorBackground">@color/pmath_background</item>
+        <item name="android:windowBackground">@color/pmath_background</item>
+        <item name="android:textColorPrimary">@color/pmath_text</item>
+        <item name="android:textColorSecondary">@color/pmath_text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="materialButtonStyle">@style/Widget.Pmath.Button</item>
+        <item name="textInputStyle">@style/Widget.Pmath.Input</item>
+        <item name="tabStyle">@style/Widget.Pmath.Tabs</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Pmath.Alert</item>
+        <item name="materialTimePickerTheme">@style/ThemeOverlay.Pmath.TimePicker</item>
+        <item name="materialCalendarTheme">@style/ThemeOverlay.Pmath.DatePicker</item>
+        <item name="android:dialogTheme">@style/Theme.Pmath.Dialog</item>
+        <item name="popupMenuStyle">@style/PopupMenuStyle</item>
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
-        <item name="android:actionMenuTextColor">@color/black</item>
-
         <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:navigationBarColor">@color/pmath_background</item>
         <item name="android:windowLightStatusBar">false</item>
-
-
-
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
     </style>
-
+    <style name="Base.Theme.PMATH" parent="Theme.Pmath.Light" />
     <style name="Theme.MyApp.Splash" parent="Theme.SplashScreen">
-        <!-- Icon aplikasi yang akan muncul di splash -->
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
-        <!-- Background splash -->
         <item name="windowSplashScreenBackground">@color/white</item>
         <item name="android:windowSplashScreenIconBackgroundColor" tools:targetApi="31">@color/white</item>
-
-        <!-- Tema utama setelah splash -->
         <item name="postSplashScreenTheme">@style/Base.Theme.PMATH</item>
     </style>
-
-    <style name="CustomTabLayout" parent="Widget.MaterialComponents.TabLayout">
-        <item name="tabInlineLabel">true</item>
-        <item name="tabGravity">fill</item>
-        <item name="tabMode">fixed</item>
-        <item name="tabBackground">@drawable/tab_indicator</item>
-        <item name="tabIndicator">@null</item>
-    </style>
-
-
-
+    <style name="CustomTabLayout" parent="Widget.Pmath.Tabs" />
 </resources>

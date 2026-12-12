@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density.quality_control.activity_holder
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -30,6 +32,7 @@ class BridgerDataShowActivty : AppCompatActivity() {
         //enableEdgeToEdge()
         _binding = ActivityBridgerDataShowActivtyBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
 
         WindowCompat.setDecorFitsSystemWindows(window,false)

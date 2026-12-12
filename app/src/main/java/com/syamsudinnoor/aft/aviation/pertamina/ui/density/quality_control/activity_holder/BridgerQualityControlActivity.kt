@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density.quality_control.activity_holder
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -33,6 +35,7 @@ class BridgerQualityControlActivity : AppCompatActivity() {
         binding = ActivityBridgerQualityControlBinding.inflate(layoutInflater)
 
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = android.graphics.Color.TRANSPARENT
@@ -60,6 +63,9 @@ class BridgerQualityControlActivity : AppCompatActivity() {
                 1 -> tab.text = "Data Quality Control"
             }
         }.attach()
+        if (savedInstanceState == null && updateData == null) {
+            viewPager.setCurrentItem(intent.getIntExtra("DETAIL_INDEX", 0).coerceIn(0, 1), false)
+        }
 
 
     }

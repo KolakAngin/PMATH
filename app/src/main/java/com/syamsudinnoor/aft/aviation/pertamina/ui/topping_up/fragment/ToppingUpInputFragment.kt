@@ -44,7 +44,6 @@ import com.syamsudinnoor.aft.aviation.pertamina.ui.topping_up.viewmodel.DataTopp
 import com.syamsudinnoor.aft.aviation.pertamina.ui.topping_up.viewmodel.ToppingUpViewModel
 import com.syamsudinnoor.aft.aviation.pertamina.utility.TimeConverter
 import com.syamsudinnoor.aft.aviation.pertamina.utility.numberFormatter
-import com.syamsudinnoor.aft.aviation.pertamina.utility.DialogHolder.timeDialog
 import com.syamsudinnoor.aft.aviation.pertamina.utility.formatterNumber
 import com.syamsudinnoor.aft.aviation.pertamina.utility.helperSettingEditText
 import com.syamsudinnoor.aft.aviation.pertamina.utility.textWatcherWithNumber
@@ -124,12 +123,59 @@ class ToppingUpInputFragment : Fragment() {
         searchToppingUp()
 
         binding.buttonStartTime.setOnClickListener {
-            val date = Date()
-            timeDialog(requireContext(),"Start Time",{ hour, minute ->
-                hourStart = TimeConverter.concatenateStringDate(date,hour.toString(),minute.toString())
-                binding.buttonStartTime.text = TimeConverter.toReadableTime(hourStart!!)
-            })
-
+            val selectedTime = Calendar.getInstance().apply {
+                hourStart?.let { timeInMillis = it }
+            }
+            TimePickerDialog(
+                requireContext(),
+                R.style.Theme_Pmath_NativeTimePicker,
+                { _, hour, minute ->
+                    hourStart = TimeConverter.concatenateStringDate(
+                        selectedTime.time, hour.toString(), minute.toString()
+                    )
+                    binding.buttonStartTime.text = TimeConverter.toReadableTime(hourStart!!)
+                    minuteStart?.let { durationMillis ->
+                        hourEnd = hourStart!! + durationMillis
+                        binding.timeEnd.text = TimeConverter.toReadableTime(hourEnd!!)
+                    }
+                },
+                selectedTime.get(Calendar.HOUR_OF_DAY),
+                selectedTime.get(Calendar.MINUTE),
+                true
+            ).apply {
+                setTitle(R.string.pmath_pump_start_title)
+                setButton(
+                    android.content.DialogInterface.BUTTON_POSITIVE,
+                    getString(R.string.pmath_action_ok),
+                    this
+                )
+                setButton(
+                    android.content.DialogInterface.BUTTON_NEGATIVE,
+                    getString(R.string.pmath_action_cancel),
+                    this
+                )
+                setOnShowListener {
+                    val buttonColor = androidx.core.content.ContextCompat.getColor(
+                        context, R.color.colorPrimary
+                    )
+                    for (which in intArrayOf(
+                        android.content.DialogInterface.BUTTON_POSITIVE,
+                        android.content.DialogInterface.BUTTON_NEGATIVE
+                    )) {
+                        getButton(which)?.apply {
+                            text = getString(
+                                if (which == android.content.DialogInterface.BUTTON_POSITIVE)
+                                    R.string.pmath_action_ok else R.string.pmath_action_cancel
+                            )
+                            visibility = View.VISIBLE
+                            isAllCaps = false
+                            setTextColor(buttonColor)
+                            minimumHeight = (48 * resources.displayMetrics.density).toInt()
+                            minimumWidth = (80 * resources.displayMetrics.density).toInt()
+                        }
+                    }
+                }
+            }.show()
         }
 
         binding.buttonMinute.setOnClickListener {
@@ -175,15 +221,16 @@ class ToppingUpInputFragment : Fragment() {
         binding.editTotalisatorAkhir.setText(toppingUp.totalisator_akhir)
         binding.spinnerM.setText(toppingUp.m_number)
         binding.buttonStartTime.text = TimeConverter.toReadableTime(toppingUp.start_time?: System.currentTimeMillis())
-        binding.buttonMinute.text = "${toppingUp.duration} Minute"
+        binding.buttonMinute.text = getString(R.string.pmath_pump_duration_minutes, toppingUp.duration ?: 0)
         binding.editDippingAfterTopping.setText(toppingUp.hasil_dipstik?.toInt()?.toString() ?: "")
         binding.spinnerTankQc.setText(toppingUp.tanki)
         binding.spinnerM.setText(toppingUp.m_number)
-        binding.timeEnd.text = " = ${TimeConverter.toReadableTime(toppingUp.start_time!!)}"
+        binding.timeEnd.text = toppingUp.end_time?.let { TimeConverter.toReadableTime(it) } ?: "--:--"
 
         hourStart = toppingUp.start_time
         hourEnd = toppingUp.end_time
         duration = toppingUp.duration
+        minuteStart = toppingUp.duration?.toLong()?.times(60_000L)
         statusRefeuller = toppingUp.snr_no
         sisaDipping = toppingUp.sisa_dipping
         salesRef = toppingUp.sales_ref
@@ -281,16 +328,9 @@ class ToppingUpInputFragment : Fragment() {
         minutePicker.minValue = 0
         minutePicker.maxValue = 60
 
-        val titleView = TextView(requireContext()).apply {
-            text = "Total Waktu Pengisian"
-            gravity = Gravity.CENTER
-            setPadding(32, 32, 32, 32)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
-            setTypeface(typeface, Typeface.BOLD)
-        }
 
-        AlertDialog.Builder(context)
-            .setCustomTitle(titleView)
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
+            .setTitle("Total Waktu Pengisian")
             .setView(dialogView)
             .setPositiveButton("OK"){_,_ ->
 
@@ -305,14 +345,14 @@ class ToppingUpInputFragment : Fragment() {
                 }
                 minuteStart = result
                 duration = resultShow
+                binding.buttonMinute.text = getString(R.string.pmath_pump_duration_minutes, resultShow)
                 if (hourStart != null){
                     hourEnd = hourStart!! + minuteStart!!
-                    binding.timeEnd.text = " = ${TimeConverter.toReadableTime(hourEnd!!)}"
-                    binding.buttonMinute.text = "${resultShow} Minute"
+                    binding.timeEnd.text = TimeConverter.toReadableTime(hourEnd!!)
                 }
 
             }
-            .setNegativeButton("Cancel",null)
+            .setNegativeButton("Batal",null)
             .show()
 
     }

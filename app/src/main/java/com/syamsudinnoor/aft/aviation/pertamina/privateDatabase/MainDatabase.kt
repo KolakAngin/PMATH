@@ -15,12 +15,25 @@ import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.entity.ToppingUp
 
 
 @Database(entities = [BridgerQualityControl::class, ToppingUp::class,
-    AnalisaVolumeControlQuality::class, DetailKompartemen::class], version = 1)
+    AnalisaVolumeControlQuality::class, DetailKompartemen::class], version = 2)
 @TypeConverters(Converters::class)
 abstract class MainDatabase : RoomDatabase() {
     abstract fun getDao(): MainDao
 
     companion object {
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                val columns = listOf(
+                    "mainhole_1", "mainhole_2", "mainhole_3", "mainhole_4",
+                    "bottom_loader_cover", "bottom_loader_valve_1", "bottom_loader_valve_2",
+                    "bottom_loader_valve_3", "bottom_loader_valve_4"
+                )
+                columns.forEach { column ->
+                    db.execSQL("ALTER TABLE analisa_volume_control_quality ADD COLUMN segel_$column TEXT")
+                }
+            }
+        }
+
         @Volatile
         private var INSTANCE: MainDatabase? = null
 
@@ -35,6 +48,7 @@ abstract class MainDatabase : RoomDatabase() {
                         MainDatabase::class.java,
                         "main_database"
                     )
+                        .addMigrations(MIGRATION_1_2)
                         .build()
 
                     INSTANCE = instance

@@ -1,6 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.entity
 
 import android.os.Parcelable
+import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import kotlinx.parcelize.Parcelize
@@ -21,6 +22,8 @@ data class AnalisaVolumeControlQuality(
     var spv_rsd : String?,
     var sopir_bridger_1 : String?,
     var sopir_bridger_2 : String?,
-    var catatan : String?
+    var catatan : String?,
+    @Embedded(prefix = "segel_")
+    var segel: BridgerSeals = BridgerSeals()
 
 ) : Parcelable

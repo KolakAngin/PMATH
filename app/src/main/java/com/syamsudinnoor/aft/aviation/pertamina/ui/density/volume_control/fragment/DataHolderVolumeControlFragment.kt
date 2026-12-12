@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density.volume_control.fragment
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
+
 import ToppingUpPdfGenerator
 import android.Manifest
 import android.app.Dialog
@@ -95,12 +97,10 @@ class DataHolderVolumeControlFragment : Fragment() {
             dataReport = it
             if (it.isEmpty()){
                 binding.buttonSave.isEnabled = false
-                binding.buttonSave.setBackgroundResource(android.R.color.darker_gray)
                 binding.recycleViewDataHolder.visibility = View.GONE
                 binding.txtNoData.visibility = View.VISIBLE
             }else{
                 binding.buttonSave.isEnabled = true
-                binding.buttonSave.setBackgroundResource(R.color.colorPrimary)
                 binding.recycleViewDataHolder.visibility = View.VISIBLE
                 binding.txtNoData.visibility = View.GONE
             }
@@ -198,7 +198,7 @@ class DataHolderVolumeControlFragment : Fragment() {
 
 
     private fun settingDialog(massage: String,dataReport : AnalisaVolumeControlWithDetail){
-        val dialog = Dialog(requireContext())
+        val dialog = PmathDialog(requireContext())
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(false)
         dialog.setContentView(R.layout.costum_delete_quality_control)
@@ -233,7 +233,7 @@ class DataHolderVolumeControlFragment : Fragment() {
         var endHour : String = ""
         var endMinute : String = ""
 
-        val dialog = Dialog(requireContext())
+        val dialog = PmathDialog(requireContext())
 
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)

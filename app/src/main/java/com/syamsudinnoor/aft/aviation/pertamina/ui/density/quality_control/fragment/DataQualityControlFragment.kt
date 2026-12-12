@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density.quality_control.fragment
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
+
 import android.Manifest
 import android.app.AlertDialog
 import android.app.DatePickerDialog
@@ -98,10 +100,8 @@ class DataQualityControlFragment : Fragment() {
                 binding.recycleViewDataHolder.visibility = View.GONE
                 binding.txtNoData.visibility = View.VISIBLE
                 binding.buttonSave.isEnabled = false
-                binding.buttonSave.setBackgroundResource(android.R.color.darker_gray)
             }else{
                 binding.buttonSave.isEnabled = true
-                binding.buttonSave.setBackgroundResource(R.color.colorPrimary)
                 binding.recycleViewDataHolder.visibility = View.VISIBLE
                 binding.txtNoData.visibility = View.GONE
                 dataReport = it
@@ -207,7 +207,7 @@ class DataQualityControlFragment : Fragment() {
 
 
     private fun settingDialog(massage: String,dataReport : BridgerQualityControl){
-        val dialog = Dialog(requireContext())
+        val dialog = PmathDialog(requireContext())
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(false)
         dialog.setContentView(R.layout.costum_delete_quality_control)
@@ -244,7 +244,7 @@ class DataQualityControlFragment : Fragment() {
         var endHour : String = ""
         var endMinute : String = ""
 
-        val dialog = Dialog(requireContext())
+        val dialog = PmathDialog(requireContext())
 
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)

@@ -1,5 +1,8 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.stadis
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
+
 import android.app.Dialog
 import android.graphics.Color
 import android.os.Bundle
@@ -49,6 +52,7 @@ class StadisActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityStadisBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = Color.TRANSPARENT
@@ -226,7 +230,7 @@ class StadisActivity : AppCompatActivity() {
 
 
     private fun settingPopUp(){
-        val dialog = Dialog(this)
+        val dialog = PmathDialog(this)
         val dialogBinding = CostumInformationBinding.inflate(dialog.layoutInflater)
         dialog.setContentView(dialogBinding.root)
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)

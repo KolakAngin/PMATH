@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density.volume_control.activity_holder
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
@@ -20,6 +22,7 @@ class VolumeControlEditDataActivity : AppCompatActivity() {
         //enableEdgeToEdge()
         binding = ActivityVolumeControlEditDataBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = android.graphics.Color.TRANSPARENT

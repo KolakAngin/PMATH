@@ -7,138 +7,143 @@
     android:layout_height="wrap_content"
     android:id="@+id/lv_kompartemen_1"
     android:visibility="visible"
-    android:orientation="vertical">
-
+    android:orientation="vertical"
+    android:background="@drawable/pmath_surface_card"
+    android:padding="@dimen/pmath_card_padding">
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-        android:layout_marginBottom="15dp">
-
+        style="@style/Widget.Pmath.Dropdown"
+        android:layout_marginBottom="@dimen/pmath_field_gap">
         <AutoCompleteTextView
             android:id="@+id/spinner_kompartemen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="none"
-            android:hint="Kompartemen"/>
+            android:hint="Kompartemen"
+            android:textSize="@dimen/pmath_body_size"
+            android:minHeight="56dp"
+            android:textColor="@color/pmath_text" />
     </com.google.android.material.textfield.TextInputLayout>
-
-
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-
-        android:layout_marginBottom="15dp">
-
+        android:layout_marginBottom="@dimen/pmath_field_gap"
+        style="@style/Widget.Pmath.Input">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edit_tera_kompartemen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Tera Metrologi (mm)"
-            android:inputType="numberDecimal" />
-
+            android:inputType="numberDecimal"
+            android:textSize="@dimen/pmath_body_size"
+            android:minHeight="56dp"
+            android:textColor="@color/pmath_text" />
     </com.google.android.material.textfield.TextInputLayout>
-
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-
-        android:layout_marginBottom="15dp">
-
+        android:layout_marginBottom="@dimen/pmath_field_gap"
+        style="@style/Widget.Pmath.Input">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edit_ukuran_suppy_point_kompartemen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Ukuran Supply Point"
-            android:inputType="numberDecimal" />
+            android:inputType="numberDecimal"
+            android:textSize="@dimen/pmath_body_size"
+            android:minHeight="56dp"
+            android:textColor="@color/pmath_text" />
     </com.google.android.material.textfield.TextInputLayout>
-
-
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-        android:layout_marginBottom="15dp">
-
+        style="@style/Widget.Pmath.Dropdown"
+        android:layout_marginBottom="@dimen/pmath_field_gap">
         <AutoCompleteTextView
             android:id="@+id/spinner_r_mm_i_kompartemen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="R (mm/i)"
-            android:inputType="numberDecimal"/>
+            android:inputType="numberDecimal"
+            android:textSize="@dimen/pmath_body_size"
+            android:minHeight="56dp"
+            android:textColor="@color/pmath_text" />
     </com.google.android.material.textfield.TextInputLayout>
-
-
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-
-        android:layout_marginBottom="15dp">
-
+        android:layout_marginBottom="@dimen/pmath_field_gap"
+        style="@style/Widget.Pmath.Input">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edit_ukuran_dppu_kompartemen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Ukuran DPPU"
-            android:inputType="numberDecimal" />
+            android:inputType="numberDecimal"
+            android:textSize="@dimen/pmath_body_size"
+            android:minHeight="56dp"
+            android:textColor="@color/pmath_text" />
     </com.google.android.material.textfield.TextInputLayout>
-
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-
-        android:layout_marginBottom="15dp">
-
+        android:layout_marginBottom="@dimen/pmath_field_gap"
+        style="@style/Widget.Pmath.Input">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edit_density_obs_kompartemen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Density Obs Celcius"
-            android:inputType="numberDecimal" />
+            android:inputType="numberDecimal"
+            android:textSize="@dimen/pmath_body_size"
+            android:minHeight="56dp"
+            android:textColor="@color/pmath_text" />
     </com.google.android.material.textfield.TextInputLayout>
-
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-
-        android:layout_marginBottom="15dp">
-
+        android:layout_marginBottom="@dimen/pmath_field_gap"
+        style="@style/Widget.Pmath.Input">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edit_temp_obs_kompartemen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Temperature Obs Celcius"
-            android:inputType="numberDecimal" />
+            android:inputType="numberDecimal"
+            android:textSize="@dimen/pmath_body_size"
+            android:minHeight="56dp"
+            android:textColor="@color/pmath_text" />
     </com.google.android.material.textfield.TextInputLayout>
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
         <Button
             android:foreground="?attr/selectableItemBackground"
-            android:background="@drawable/radio_selected_tangki"
             android:id="@+id/button_search_kompartemen"
             android:enabled="true"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="5dp"
             android:layout_weight="1"
-            android:text="@string/result" />
-
+            android:text="@string/result"
+            style="@style/Widget.Pmath.Button.Outlined"
+            android:textAllCaps="false"
+            android:minHeight="52dp" />
         <Button
             android:foreground="?attr/selectableItemBackground"
-            android:background="@drawable/radio_selected_tangki"
             android:id="@+id/button_next_kompartemen"
             android:enabled="false"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="5dp"
             android:layout_weight="1"
-            android:text="Next" />
+            android:text="Next"
+            style="@style/Widget.Pmath.Button"
+            android:textAllCaps="false"
+            android:minHeight="52dp" />
     </LinearLayout>
-
-
 </LinearLayout>

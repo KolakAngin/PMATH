@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.dipping_tank
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -37,6 +39,7 @@ class DippingTankActivity : AppCompatActivity() {
         //enableEdgeToEdge()
         binding = ActivityDippingTankBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = android.graphics.Color.TRANSPARENT
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)

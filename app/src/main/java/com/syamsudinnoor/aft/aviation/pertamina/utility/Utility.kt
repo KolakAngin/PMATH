@@ -228,53 +228,64 @@ object TimeConverter {
 
 
 
-object DialogHolder{
-
+object DialogHolder {
     @RequiresApi(Build.VERSION_CODES.N)
-    fun timeDialog(context : Context, title : String, callbackValue : (getHour : Int, getMinute:Int) -> Unit)  {
-        var hour = 0
-        var minute = 0
-        val costumeTitle = TextView(context).apply {
-            text = title
-            textSize = 16f
-            setPadding(0, 20, 0, 20)
-            gravity = Gravity.CENTER
+    fun timeDialog(context: Context, title: String, callbackValue: (getHour: Int, getMinute: Int) -> Unit) {
+        val now = java.util.Calendar.getInstance()
+        val activity = context as? androidx.fragment.app.FragmentActivity
+        if (activity == null) {
+            TimePickerDialog(context, R.style.Theme_Pmath_Dialog,
+                { _, hour, minute -> callbackValue(hour, minute) },
+                now.get(java.util.Calendar.HOUR_OF_DAY), now.get(java.util.Calendar.MINUTE), true
+            ).apply { setTitle(title) }.show()
+            return
         }
-        val listener = TimePickerDialog.OnTimeSetListener { _, hourOfDay, minuteOfHour ->
-            hour = hourOfDay
-            minute = minuteOfHour
-            callbackValue(hour,minute)
-        }
-
-        val getCurrentTime = System.currentTimeMillis()
-        val calendar = Calendar.getInstance().apply { timeInMillis = getCurrentTime }
-        val cHour = calendar.get(Calendar.HOUR_OF_DAY)
-        val cMinute = calendar.get(Calendar.MINUTE)
-
-        val style = AlertDialog.THEME_HOLO_LIGHT
-        val timePicker = TimePickerDialog(context,style, listener, cHour, cMinute, true)
-        timePicker.setCustomTitle(costumeTitle)
-        timePicker.show()
+        val manager = activity.supportFragmentManager
+        if (manager.isStateSaved || manager.findFragmentByTag("pmath_time_picker") != null) return
+        val picker = com.google.android.material.timepicker.MaterialTimePicker.Builder()
+            .setTheme(R.style.ThemeOverlay_Pmath_TimePicker)
+            .setTimeFormat(com.google.android.material.timepicker.TimeFormat.CLOCK_24H)
+            .setHour(now.get(java.util.Calendar.HOUR_OF_DAY))
+            .setMinute(now.get(java.util.Calendar.MINUTE))
+            .setTitleText(title)
+            .setPositiveButtonText("Pilih")
+            .setNegativeButtonText("Batal")
+            .build()
+        picker.addOnPositiveButtonClickListener { callbackValue(picker.hour, picker.minute) }
+        picker.show(manager, "pmath_time_picker")
     }
 
-    fun dateDialog(context: Context,callbackValue : (year : Int, month : Int, day : Int) -> Unit){
-        val calender = java.util.Calendar.getInstance().apply {
-            timeInMillis = System.currentTimeMillis()
+    fun dateDialog(context: Context, callbackValue: (year: Int, month: Int, day: Int) -> Unit) {
+        val activity = context as? androidx.fragment.app.FragmentActivity
+        if (activity == null) {
+            val now = java.util.Calendar.getInstance()
+            DatePickerDialog(context, R.style.Theme_Pmath_Dialog,
+                { _, year, month, day -> callbackValue(year, month, day) },
+                now.get(java.util.Calendar.YEAR), now.get(java.util.Calendar.MONTH),
+                now.get(java.util.Calendar.DAY_OF_MONTH)
+            ).show()
+            return
         }
-        val year = calender.get(java.util.Calendar.YEAR)
-        val month = calender.get(java.util.Calendar.MONTH)
-        val day = calender.get(java.util.Calendar.DAY_OF_MONTH)
-
-
-        val dateDialog = DatePickerDialog.OnDateSetListener{ _, yearDialog, monthDialog, dayOfMonthDialog ->
-            callbackValue(yearDialog,monthDialog,dayOfMonthDialog)
+        val manager = activity.supportFragmentManager
+        if (manager.isStateSaved || manager.findFragmentByTag("pmath_date_picker") != null) return
+        val picker = com.google.android.material.datepicker.MaterialDatePicker.Builder.datePicker()
+            .setTheme(R.style.ThemeOverlay_Pmath_DatePicker)
+            .setTitleText("Pilih tanggal")
+            .setSelection(com.google.android.material.datepicker.MaterialDatePicker.todayInUtcMilliseconds())
+            .setPositiveButtonText("Pilih")
+            .setNegativeButtonText("Batal")
+            .build()
+        picker.addOnPositiveButtonClickListener { selected ->
+            // MaterialDatePicker stores a calendar date at UTC midnight. Keep the existing
+            // zero-based month callback; interpreting this as local time could shift the date.
+            val date = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).apply {
+                timeInMillis = selected
+            }
+            callbackValue(date.get(java.util.Calendar.YEAR), date.get(java.util.Calendar.MONTH),
+                date.get(java.util.Calendar.DAY_OF_MONTH))
         }
-
-        val datePicker = DatePickerDialog(context, AlertDialog.THEME_HOLO_LIGHT,dateDialog,year,month,day)
-        datePicker.show()
-
+        picker.show(manager, "pmath_date_picker")
     }
-
 }
 
 object TerbilangConverter {
@@ -330,7 +341,7 @@ fun openWhatsApp(context: Context, number: String, message: String){
 }
 
 fun settingDialogGlobal(title : String,massage: String,context : Context,onYesButtonClicked : () -> Unit){
-    val dialog = Dialog(context)
+    val dialog = PmathDialog(context)
     dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
     dialog.setCancelable(false)
     dialog.setContentView(R.layout.costum_delete_quality_control)
@@ -354,7 +365,7 @@ fun settingDialogGlobal(title : String,massage: String,context : Context,onYesBu
 }
 
 fun showLoadingCustom(owner : LifecycleOwner, context: Context, liveData: LiveData<Boolean>){
-    val dialog = Dialog(context)
+    val dialog = PmathDialog(context)
 
     dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
     dialog.setContentView(R.layout.progres_bar_custom)

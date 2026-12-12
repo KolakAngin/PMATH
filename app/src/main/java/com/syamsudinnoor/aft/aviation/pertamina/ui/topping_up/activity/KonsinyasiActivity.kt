@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.topping_up.activity
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.graphics.Color
 import android.os.Bundle
 import android.view.MenuItem
@@ -21,6 +23,7 @@ class KonsinyasiActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityKonsinyasiBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = Color.TRANSPARENT

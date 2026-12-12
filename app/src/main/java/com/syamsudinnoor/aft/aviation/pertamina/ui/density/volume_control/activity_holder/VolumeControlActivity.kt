@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density.volume_control.activity_holder
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -31,6 +33,7 @@ class VolumeControlActivity : AppCompatActivity() {
 //        enableEdgeToEdge()
         binding = ActivityVolumeControlBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = android.graphics.Color.TRANSPARENT
@@ -58,6 +61,9 @@ class VolumeControlActivity : AppCompatActivity() {
         TabLayoutMediator(tabs, viewPager) { tab, position ->
             tab.text = resources.getString(TAB[position])
         }.attach()
+        if (savedInstanceState == null && updateData == null) {
+            viewPager.setCurrentItem(intent.getIntExtra("DETAIL_INDEX", 0).coerceIn(0, 1), false)
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {

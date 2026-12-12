@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density.quality_control.activity_holder
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
@@ -23,6 +25,7 @@ class BridgerQualityDataEdit : AppCompatActivity() {
         //enableEdgeToEdge()
         binding = ActivityBridgerQualityDataEditBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.statusBarColor = android.graphics.Color.TRANSPARENT

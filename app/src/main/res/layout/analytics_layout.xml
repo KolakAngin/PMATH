@@ -6,22 +6,23 @@
     android:layout_height="wrap_content"
     android:id="@+id/holder_data_analytics"
     android:layout_margin="10dp"
-    app:cardCornerRadius="3dp"
-    app:cardElevation="20dp"
-    app:layout_constraintStart_toStartOf="parent">
+    app:cardCornerRadius="@dimen/pmath_corner"
+    app:cardElevation="1dp"
+    app:layout_constraintStart_toStartOf="parent"
+    app:cardBackgroundColor="@color/pmath_surface">
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_margin="10dp">
-
         <ImageView
-            android:layout_width="100sp"
-            android:layout_height="100sp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:src="@drawable/ic_volume_control"
             android:id="@+id/img_bridger"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
-
+            app:layout_constraintTop_toTopOf="parent"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no" />
         <TextView
             app:layout_constraintTop_toTopOf="@id/img_bridger"
             app:layout_constraintStart_toEndOf="@+id/img_bridger"
@@ -31,18 +32,17 @@
             android:layout_height="wrap_content"
             android:text="1000"
             android:layout_marginStart="10dp"
-            android:textSize="20sp"/>
-
+            android:textSize="@dimen/pmath_result_size" />
         <ImageView
-            android:layout_width="50sp"
-            android:layout_height="50sp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:src="@drawable/ic_volume_control"
             android:id="@+id/img_total_lost"
             android:visibility="gone"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/img_bridger"/>
-
-
+            app:layout_constraintTop_toBottomOf="@+id/img_bridger"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no" />
         <TextView
             android:visibility="gone"
             app:layout_constraintTop_toTopOf="@+id/img_total_lost"
@@ -53,9 +53,7 @@
             android:layout_height="wrap_content"
             android:text="LOST"
             android:layout_marginStart="10dp"
-            android:textSize="15sp"/>
-
-
+            android:textSize="15sp" />
         <TextView
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -66,18 +64,17 @@
             android:text="1000"
             android:layout_marginEnd="10dp"
             android:layout_marginStart="10dp"
-            android:textSize="20sp"/>
-
+            android:textSize="@dimen/pmath_result_size" />
         <ImageView
-            android:layout_width="100sp"
-            android:layout_height="100sp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:layout_marginEnd="10dp"
             android:src="@drawable/up_arrow"
             android:id="@+id/img_plus_total"
             app:layout_constraintEnd_toStartOf="@+id/txt_plus_total"
-            app:layout_constraintTop_toTopOf="@+id/img_bridger"/>
-
-
+            app:layout_constraintTop_toTopOf="@+id/img_bridger"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no" />
         <TextView
             android:visibility="gone"
             app:layout_constraintTop_toTopOf="@+id/img_total_lost"
@@ -89,19 +86,18 @@
             android:text="MINUS TOTAL"
             android:layout_marginEnd="10dp"
             android:layout_marginStart="10dp"
-            android:textSize="15sp"/>
-
-
+            android:textSize="15sp" />
         <ImageView
             android:visibility="gone"
-            android:layout_width="50sp"
-            android:layout_height="50sp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:layout_marginEnd="10dp"
             android:src="@drawable/ic_volume_control"
             android:id="@+id/img_minus_total"
             app:layout_constraintEnd_toStartOf="@+id/txt_minus_total"
-            app:layout_constraintTop_toTopOf="@+id/img_total_lost"/>
-
+            app:layout_constraintTop_toTopOf="@+id/img_total_lost"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no" />
         <TextView
             android:id="@+id/txt_tanggal"
             android:layout_width="match_parent"
@@ -111,9 +107,6 @@
             android:text="Ini adalah Tanggal"
             android:textSize="15sp"
             android:textStyle="italic"
-            android:layout_marginTop="10dp"
-            />
-
-
+            android:layout_marginTop="10dp" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>

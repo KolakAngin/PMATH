@@ -211,6 +211,7 @@ class VolumeControlFragment : Fragment() {
     }
 
     private fun checkMainInput() {
+        val seals = binding.sealInput.validatedSeals() ?: return
         aft = binding.spinnerAft.text.toString()
         supplyPoint = binding.spinnerSupplyPoint.text.toString()
         transportir = binding.spinnerTransportir.text.toString()
@@ -235,7 +236,8 @@ class VolumeControlFragment : Fragment() {
             spv_rsd = spvRsd,
             sopir_bridger_1 = sopirBridger1,
             sopir_bridger_2 = sopirBridger2,
-            catatan = note
+            catatan = note,
+            segel = seals
         )
 
         val detail = mutableListOf<DetailKompartemen>()
@@ -271,7 +273,8 @@ class VolumeControlFragment : Fragment() {
                 spv_rsd = spvRsd,
                 sopir_bridger_1 = sopirBridger1,
                 sopir_bridger_2 = sopirBridger2,
-                catatan = note
+                catatan = note,
+                segel = seals
             )
 
             volumeViewModel.updateVolumeControlWithDetail(volumeControlToUpdate, detail)
@@ -287,6 +290,8 @@ class VolumeControlFragment : Fragment() {
     }
 
     private fun setupUpdateData(data : AnalisaVolumeControlWithDetail){
+        tanggalBongkar = data.analisaVolumeControl.tanggal
+        kuantitas = data.analisaVolumeControl.kuantitas
         binding.buttonTangalBongkar.setText(TimeConverter.toReadableDate(data.analisaVolumeControl.tanggal ?: System.currentTimeMillis()))
         binding.spinnerAft.setText(data.analisaVolumeControl.aft ?: "")
         binding.spinnerSupplyPoint.setText(data.analisaVolumeControl.supply_point ?: "")
@@ -298,9 +303,23 @@ class VolumeControlFragment : Fragment() {
         binding.editSopirBridger1.setText(data.analisaVolumeControl.sopir_bridger_1 ?: "")
         binding.editSopirBridger2.setText(data.analisaVolumeControl.sopir_bridger_2 ?: "")
         binding.editCatatan.setText(data.analisaVolumeControl.catatan ?: "")
+        binding.sealInput.setSeals(data.analisaVolumeControl.segel)
 
         var index = 0
         for (i in data.detailKompartemen){
+            // Editing optional seals must preserve the previously saved calculation.
+            arrayKompartemen[index] = i.kompartemen ?: ""
+            arrayTera[index] = i.tera
+            arrayUkuranSupplyPoint[index] = i.ukuran_supply_point
+            arrayRmmI[index] = i.rmm_i
+            arrayUkuranDppu[index] = i.ukuran_dppu
+            arrayDensityObs[index] = i.density_obs
+            arrayTempObs[index] = i.temp_obs
+            arraySelisihUllage[index] = i.selisih_ullage
+            arraySelisihLiter[index] = i.selisih_liter
+            arrayCorrFactor[index] = i.corr_factor ?: 0.0
+            arrayDensity15[index] = i.density_15 ?: 0.0
+            arrayLiter15[index] = i.liter_15
             kompartemenView[index].lvKompartemen1.visibility = View.VISIBLE
             searcHolderView[index].cardViewResult.visibility = View.VISIBLE
             kompartemenView[index].spinnerKompartemen.setText(i.kompartemen ?: "")
@@ -312,6 +331,7 @@ class VolumeControlFragment : Fragment() {
             kompartemenView[index].editTempObsKompartemen.setText(i.temp_obs?.toString() ?: "")
             index++
         }
+        binding.buttonSaveData.isEnabled = data.detailKompartemen.isNotEmpty()
 
     }
 

@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.calculator
 
+import com.syamsudinnoor.aft.aviation.pertamina.utility.setupPmathWindow
+
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -26,6 +28,7 @@ class CalculatorActivity : AppCompatActivity() {
         binding.topAppBar.setBackgroundColor(ContextCompat.getColor(this, R.color.colorPrimary))
 
         setContentView(binding.root)
+        setupPmathWindow(binding.root)
         setupClickListeners()
 
         setSupportActionBar(binding.topAppBar)

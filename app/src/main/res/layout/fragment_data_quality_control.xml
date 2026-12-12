@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.density.quality_control.fragment.DataQualityControlFragment">
-
+    tools:context=".ui.density.quality_control.fragment.DataQualityControlFragment"
+    android:background="@color/pmath_background">
     <LinearLayout
         android:id="@+id/button_holder"
         android:layout_width="match_parent"
@@ -15,18 +16,19 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/button_filter"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="5dp"
             android:layout_weight="1"
-            android:background="@color/colorPrimary"
+            android:background="@drawable/pmath_secondary_button"
             android:foreground="?attr/selectableItemBackground"
             android:text="@string/filter_data"
-            android:textColor="@color/white" />
-
+            android:textColor="@color/pmath_secondary_button_text"
+            android:backgroundTint="@null"
+            android:minHeight="52dp"
+            android:textAllCaps="false" />
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/button_save"
             android:enabled="true"
@@ -34,13 +36,14 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"
             android:layout_weight="1"
-            android:background="@color/colorPrimary"
+            android:background="@drawable/pmath_secondary_button"
             android:foreground="?attr/selectableItemBackground"
             android:text="@string/send_data"
-            android:textColor="@color/white" />
+            android:textColor="@color/pmath_secondary_button_text"
+            android:backgroundTint="@null"
+            android:minHeight="52dp"
+            android:textAllCaps="false" />
     </LinearLayout>
-
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycle_view_data_holder"
         android:layout_width="match_parent"
@@ -50,24 +53,23 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/button_holder"/>
-
-
+        app:layout_constraintTop_toBottomOf="@+id/button_holder" />
     <TextView
         android:id="@+id/txt_no_data"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:gravity="center"
         android:text="@string/tidak_ada_data"
-        android:textSize="40sp"
-        android:textStyle="italic"
+        android:textSize="20sp"
+        android:textStyle="normal"
         android:visibility="gone"
         tools:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/button_holder" />
-
+        app:layout_constraintTop_toBottomOf="@+id/button_holder"
+        android:padding="24dp"
+        android:textColor="@color/pmath_text_secondary" />
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add"
         android:layout_width="wrap_content"
@@ -76,10 +78,9 @@
         android:layout_marginEnd="32dp"
         android:layout_marginBottom="28dp"
         android:backgroundTint="@color/colorPrimary"
-        android:contentDescription="Tambah Data Baru"
+        android:contentDescription="Segarkan data"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:srcCompat="@drawable/ic_refresh"
         app:tint="@android:color/white" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>
