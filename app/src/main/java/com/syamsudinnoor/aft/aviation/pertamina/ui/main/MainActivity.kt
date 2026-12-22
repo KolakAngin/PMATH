@@ -28,6 +28,9 @@ import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
     import com.syamsudinnoor.aft.aviation.pertamina.R
     import com.syamsudinnoor.aft.aviation.pertamina.adapter.MainAdapter
     import com.syamsudinnoor.aft.aviation.pertamina.adapter.ItemMenu
+    import com.syamsudinnoor.aft.aviation.pertamina.utility.UtilityMenus
+    import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.SnoorRoomDatabase
+    import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.options.*
     import com.syamsudinnoor.aft.aviation.pertamina.databinding.ActivityMainBinding
     import com.syamsudinnoor.aft.aviation.pertamina.ui.aircraft.AircraftActivity
     import com.syamsudinnoor.aft.aviation.pertamina.ui.density.DensityActivity
@@ -46,10 +49,13 @@ import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
     import androidx.core.view.get
     import com.itextpdf.kernel.colors.Color
     import com.syamsudinnoor.aft.aviation.pertamina.ui.stadis.StadisActivity
+import com.syamsudinnoor.aft.aviation.pertamina.ui.utility_settings.UtilityDataSettingsActivity
 
     class MainActivity : AppCompatActivity() {
         private lateinit var binding: ActivityMainBinding
         private lateinit var menuAdapter: MainAdapter
+        private var homeMenus = arrayListOf<ItemMenu>()
+        private var historyMenus = arrayListOf<ItemMenu>()
         private var selectedSection = R.id.nav_home
         private var searchQuery = ""
         private val mainViewModel: MainLoginViewModel by viewModels()
@@ -65,6 +71,17 @@ import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
             // 2. Tahan Splash Screen selama ViewModel melakukan pengecekan
             splashScreen.setKeepOnScreenCondition {
                 mainViewModel.isLoading.value
+            }
+            var hasClick : Int = 0
+            binding.heroTitle.setOnClickListener {
+                hasClick ++
+                if(hasClick == 5){
+                    val settings : Intent = Intent(this@MainActivity, UtilityDataSettingsActivity::class.java)
+                    startActivity(settings)
+                    hasClick = 0
+                }else if(hasClick >= 3){
+                    Toast.makeText(this,"Click Lagi sebanyak ${5 - hasClick} untuk membuka menu", Toast.LENGTH_SHORT).show()
+                }
             }
 
             // 3. Amati hasil pengecekan sesi
@@ -106,53 +123,63 @@ import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
 
 
         private fun rvInitialize(){
-            menuAdapter = MainAdapter(getItemMenu())
+            if (::menuAdapter.isInitialized) return
+            menuAdapter = MainAdapter(arrayListOf())
+            val options = UtilityOptionsRepository(SnoorRoomDatabase.getDatabase(this))
+            options.observeChoices(UtilityGroups.MENU_MAIN).observe(this) {
+                homeMenus = UtilityMenus.items(it)
+                filteredList(searchQuery)
+            }
+            options.observeChoices(UtilityGroups.MENU_HISTORY).observe(this) {
+                historyMenus = UtilityMenus.items(it)
+                filteredList(searchQuery)
+            }
             binding.rvHolder.adapter = menuAdapter
             menuAdapter.adapterPassItemCallback { itemMenu ->
-                when(itemMenu.name){
-                    "Riwayat Quality Control" -> startActivity(Intent(this, BridgerQualityControlActivity::class.java).putExtra("DETAIL_INDEX", 1))
-                    "Riwayat Volume Control" -> startActivity(Intent(this, VolumeControlActivity::class.java).putExtra("DETAIL_INDEX", 1))
-                    "Riwayat Topping Up" -> startActivity(Intent(this, ToppingUpActivity::class.java).putExtra("DETAIL_INDEX", 1))
-                    "Penerimaan Bridger" -> {
+                when(itemMenu.code){
+                    UtilityMenus.HISTORY_QUALITY_CONTROL -> startActivity(Intent(this, BridgerQualityControlActivity::class.java).putExtra("DETAIL_INDEX", 1))
+                    UtilityMenus.HISTORY_VOLUME_CONTROL -> startActivity(Intent(this, VolumeControlActivity::class.java).putExtra("DETAIL_INDEX", 1))
+                    UtilityMenus.HISTORY_TOPPING_UP -> startActivity(Intent(this, ToppingUpActivity::class.java).putExtra("DETAIL_INDEX", 1))
+                    UtilityMenus.RECEIVING_BRIDGER -> {
                         val intent = Intent(this, DensityActivity::class.java)
                         intent.putExtra(DensityActivity.APP_NAME, itemMenu.name)
                         startActivity(intent)
                     }
-                    "Topping Up Refueller" ->{
+                    UtilityMenus.TOPPING_UP ->{
                         val intent = Intent(this,ToppingUpActivity::class.java)
                         intent.putExtra(ToppingUpActivity.APP_NAME, itemMenu.name)
                         startActivity(intent)
                     }
-                    "Cek Stock" -> {
+                    UtilityMenus.CHECK_STOCK -> {
                         val intent = Intent(this, DippingTankActivity::class.java)
                         intent.putExtra(DippingTankActivity.APP_NAME, itemMenu.name)
                         startActivity(intent)
                     }
-                    "Aircraft Fuel Remain" ->{
+                    UtilityMenus.AIRCRAFT_FUEL_REMAIN ->{
                         val intent = Intent(this, AircraftActivity::class.java)
                         intent.putExtra(AircraftActivity.APP_NAME, itemMenu.name)
                         startActivity(intent)
                     }
 
-                    "Calculator" ->{
+                    UtilityMenus.CALCULATOR ->{
                         val intent = Intent(this, CalculatorActivity::class.java)
                         startActivity(intent)
                     }
-                    "Stopwatch" ->{
+                    UtilityMenus.STOPWATCH ->{
                         val intent = Intent(this, StopWatchActivity::class.java)
                         startActivity(intent)
                     }
-                    "Flashlight" -> {
+                    UtilityMenus.FLASHLIGHT -> {
                         val intent = Intent(this, FlashLightActivity::class.java)
                         startActivity(intent)
                     }
-                    "Converter" -> {
+                    UtilityMenus.CONVERTER -> {
                         val intent = Intent(this, ConverterActivity::class.java)
                         startActivity(intent)
                     }
-                    "Call Developer" -> openWhatsApp(this,"6285173005241","Halo Developer Saya Ingin Tambah Fitur Baru")
+                    UtilityMenus.CONTACT_DEVELOPER -> openWhatsApp(this,"6285173005241","Halo Developer Saya Ingin Tambah Fitur Baru")
 
-                    "Calculator Dopping Stadis" -> {
+                    UtilityMenus.STADIS -> {
                         val intent = Intent(this, StadisActivity::class.java)
                         startActivity(intent)
                     }
@@ -214,16 +241,7 @@ import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
         }
 
 
-        private fun getItemMenu(): ArrayList<ItemMenu> {
-            val menuName = resources.getStringArray(R.array.holder_name)
-            val menuImage = resources.obtainTypedArray(R.array.holder_image)
-            val menuList = ArrayList<ItemMenu>()
-            for (i in menuName.indices){
-                val itemMenu = ItemMenu(menuName[i], menuImage.getResourceId(i, -1))
-                menuList.add(itemMenu)
-            }
-            return menuList
-        }
+        private fun getItemMenu(): ArrayList<ItemMenu> = ArrayList(homeMenus)
 
         override fun onCreateOptionsMenu(menu: Menu?): Boolean {
             menuInflater.inflate(R.menu.main_menu,menu)
@@ -281,14 +299,10 @@ import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
 
         private fun filteredList(newText: String?) {
             searchQuery = newText.orEmpty()
-            val operational = setOf("Penerimaan Bridger", "Cek Stock", "Topping Up Refueller", "Aircraft Fuel Remain")
+            if (!::menuAdapter.isInitialized) return
             val menus = when (selectedSection) {
-                R.id.nav_history -> arrayListOf(
-                    ItemMenu("Riwayat Quality Control", R.drawable.qc_icon),
-                    ItemMenu("Riwayat Volume Control", R.drawable.ic_volume_control),
-                    ItemMenu("Riwayat Topping Up", R.drawable.refeuller_truck)
-                )
-                R.id.nav_tools -> ArrayList(getItemMenu().filter { it.name !in operational })
+                R.id.nav_history -> ArrayList(historyMenus)
+                R.id.nav_tools -> ArrayList(getItemMenu().filter { it.code !in UtilityMenus.operational })
                 else -> getItemMenu()
             }
             val filtered = ArrayList(menus.filter { it.name.contains(searchQuery, ignoreCase = true) })
@@ -306,4 +320,5 @@ import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
             outState.putString("PMATH_SEARCH", searchQuery)
             super.onSaveInstanceState(outState)
         }
+
     }

@@ -75,6 +75,9 @@ class DataShowActivity : AppCompatActivity() {
         binding.row9Body.text = data.analisaVolumeControl.sopir_bridger_1 ?: ""
         binding.row10Body.text = data.analisaVolumeControl.sopir_bridger_2 ?: ""
         binding.row11Body.text = data.analisaVolumeControl.catatan ?: ""
+        binding.inspectionSummary.vcTimeInValue.text = data.analisaVolumeControl.jam_masuk ?: getString(R.string.vc_value_empty)
+        binding.inspectionSummary.vcTimeOutValue.text = data.analisaVolumeControl.jam_keluar ?: getString(R.string.vc_value_empty)
+        binding.inspectionSummary.vcOperatorValue.text = data.analisaVolumeControl.operator ?: getString(R.string.vc_value_empty)
         val seals = data.analisaVolumeControl.segel.values()
         binding.sealSummary.root.visibility = if (seals.any { !it.isNullOrBlank() }) {
             android.view.View.VISIBLE

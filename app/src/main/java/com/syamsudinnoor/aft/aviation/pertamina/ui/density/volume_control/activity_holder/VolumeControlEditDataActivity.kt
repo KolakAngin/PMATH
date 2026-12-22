@@ -43,10 +43,12 @@ class VolumeControlEditDataActivity : AppCompatActivity() {
 
         }
 
-        supportFragmentManager
-            .beginTransaction()
-            .add(binding.fragmentHolder.id, VolumeControlFragment.newInstance(updateData))
-            .commit()
+        if (savedInstanceState == null) {
+            supportFragmentManager
+                .beginTransaction()
+                .add(binding.fragmentHolder.id, VolumeControlFragment.newInstance(updateData))
+                .commit()
+        }
 
     }
 

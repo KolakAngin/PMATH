@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.syamsudinnoor.aft.aviation.pertamina.R
 import com.syamsudinnoor.aft.aviation.pertamina.databinding.MainHolderBinding
+import com.syamsudinnoor.aft.aviation.pertamina.utility.UtilityMenus
 
 class MainAdapter(private var menuList: ArrayList<ItemMenu>) : RecyclerView.Adapter<MainAdapter.MenuViewHolder>() {
     private var onItemClickCallback: setOnItemClickCallback? = null
@@ -26,9 +27,9 @@ class MainAdapter(private var menuList: ArrayList<ItemMenu>) : RecyclerView.Adap
     override fun getItemCount() = menuList.size
 
     fun usesFullRow(position: Int): Boolean =
-        menuList[position].name in OPERATIONAL || menuList[position].name.startsWith("Riwayat ")
+        menuList[position].code in UtilityMenus.operational || menuList[position].code.startsWith("HISTORY_")
 
-    fun isFeatured(position: Int): Boolean = menuList[position].name == "Penerimaan Bridger"
+    fun isFeatured(position: Int): Boolean = menuList[position].code == UtilityMenus.RECEIVING_BRIDGER
 
     fun setFilteredList(filteredList: ArrayList<ItemMenu>) {
         menuList = filteredList
@@ -51,11 +52,11 @@ class MainAdapter(private var menuList: ArrayList<ItemMenu>) : RecyclerView.Adap
             holderText.text = item.name
             holderText.setTextColor(foreground)
             holderText.gravity = if (wide) Gravity.START else Gravity.CENTER
-            holderSubtitle.text = when (item.name) {
-                "Penerimaan Bridger" -> "Quality & Volume Control"
-                "Cek Stock" -> "Tangki dan refueller"
-                "Topping Up Refueller" -> "Pengisian refueller"
-                "Aircraft Fuel Remain" -> "Estimasi kebutuhan bahan bakar"
+            holderSubtitle.text = when (item.code) {
+                UtilityMenus.RECEIVING_BRIDGER -> "Quality & Volume Control"
+                UtilityMenus.CHECK_STOCK -> "Tangki dan refueller"
+                UtilityMenus.TOPPING_UP -> "Pengisian refueller"
+                UtilityMenus.AIRCRAFT_FUEL_REMAIN -> "Estimasi kebutuhan bahan bakar"
                 else -> ""
             }
             holderSubtitle.setTextColor(color(if (featured) R.color.white else R.color.pmath_text_secondary))
@@ -77,9 +78,6 @@ class MainAdapter(private var menuList: ArrayList<ItemMenu>) : RecyclerView.Adap
         }
     }
 
-    companion object {
-        private val OPERATIONAL = setOf("Penerimaan Bridger", "Cek Stock", "Topping Up Refueller", "Aircraft Fuel Remain")
-    }
 }
 
 fun interface setOnItemClickCallback {

@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">PMATH</string>
+    <string name="copy_right">PMATH@2026</string>
     <string name="dummy_holder_name">Ini adalah nama menu\n</string>
     <string name="search_hint">Temukan disini...</string>
     <string name="tank_selection">Pilih Tangki</string>
@@ -27,45 +28,10 @@
     <string name="not_oke_stock_aircraft">Hasil Perkiraan yang dibutuhkan dalam pengisian ini adalah %1$s liter, dengan total stock %2$s liter pengisian tidak dapat dilakukan. Segera lakukan topping up.</string>
     <string name="decision_topping_up">Topping Up</string>
 
-    <string-array name="holder_name">
-        <item>Penerimaan Bridger</item>
-        <item>Cek Stock</item>
-        <item>Topping Up Refueller</item>
-        <item>Aircraft Fuel Remain</item>
-        <item>Calculator</item>
-        <item>Converter</item>
-        <item>Flashlight</item>
-        <item>Stopwatch</item>
-        <!--        <item>Note</item>-->
-        <item>Calculator Dopping Stadis</item>
-        <item>Call Developer</item>
-    </string-array>
-
-    <integer-array name="holder_image">
-        <item>@drawable/ic_bongkar</item>
-        <item>@drawable/dipping_icon</item>
-        <item>@drawable/refeuller_truck</item>
-        <item>@drawable/airplane</item>
-        <item>@drawable/calculator</item>
-        <item>@drawable/calculator_converter</item>
-        <item>@drawable/ic_flash_light</item>
-        <item>@drawable/chronometer</item>
-        <!--        <item>@drawable/ic_note</item>-->
-        <item>@drawable/oil_tank</item>
-        <item>@drawable/ic_developer</item>
-    </integer-array>
 
 
-    <string-array name="holder_name_density">
-        <item>Bridger Quality Control</item>
-        <item>Volume Control</item>
-    </string-array>
 
-    <integer-array name="holder_image_density">
-        <item>@drawable/qc_icon</item>
-        <item>@drawable/ic_volume_control</item>
 
-    </integer-array>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="tab_1">Quality Control</string>
@@ -93,56 +59,15 @@
     <string name="hapus_data">Hapus Data : %1$s</string>
 
 
-    <string-array name="tangks_choice">
-        <item>Tangki 9</item>
-        <item>Tangki 10</item>
-        <item>Tangki 11</item>
-    </string-array>
 
 
-    <string-array name="refeullers_choice">
-        <item>SNR 17</item>
-        <item>SNR 19</item>
-        <item>SNR 20</item>
-        <item>SNR 21</item>
-        <item>SNR 22</item>
-    </string-array>
-
-    <string-array name="operator_choice">
-        <item>MISTO</item>
-        <item>TOMMY</item>
-        <item>DARUL</item>
-    </string-array>
 
 
-    <string-array name="m_choice">
-        <item>M1</item>
-        <item>M2</item>
-        <item>M3</item>
-        <item>M4</item>
-    </string-array>
-
-    <string-array name="bridger_choice">
-        <item>B 9854 SFV</item>
-        <item>KB 8137 AV</item>
-        <item>B 9280 SFU</item>
-        <item>DA 8295 PZ</item>
-        <item>DA 8294 PZ</item>
-    </string-array>
 
 
-    <string-array name="spv_rsd_choice">
-        <item>Achmad Nur Karim</item>
-        <item>May Stevan Pujianto</item>
-        <item>Kamarud Zaman</item>
 
-    </string-array>
 
-    <string-array name="bridger_quantity_choice">
-        <item>16.000</item>
-        <item>8.000</item>
-        <item>24.000</item>
-    </string-array>
+
 
 
     <string name="privacy_policy_title">Kebijakan Privasi</string>

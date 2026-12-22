@@ -40,6 +40,10 @@ class DetailKompartemenAdapter(private val detailKomp: List<DetailKompartemen>) 
             binding.row10Body.text = numberFormatter(kompartemen.corr_factor ?: 0.0)
             binding.row11Body.text = numberFormatter(kompartemen.density_15 ?: 0.0)
             binding.row12Body.text = numberFormatter(kompartemen.liter_15 ?: 0.0)
+            binding.rowStatusPemeriksaan.setText(
+                if (kompartemen.kering) com.syamsudinnoor.aft.aviation.pertamina.R.string.vc_dry
+                else com.syamsudinnoor.aft.aviation.pertamina.R.string.vc_not_dry
+            )
         }
 
     }

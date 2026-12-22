@@ -19,6 +19,8 @@ import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.fragment.app.viewModels
 import com.syamsudinnoor.aft.aviation.pertamina.R
+import com.syamsudinnoor.aft.aviation.pertamina.utility.UtilityChoiceBindings
+import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.options.UtilityGroups
 import com.syamsudinnoor.aft.aviation.pertamina.databinding.FragmentKonsinyasiBinding
 import com.syamsudinnoor.aft.aviation.pertamina.factoryviewmodel.MainViewModelFactory
 import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.MainDatabase
@@ -242,19 +244,9 @@ class KonsinyasiFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-
-        val operators = resources.getStringArray(R.array.operator_choice)
-        val mChoice = resources.getStringArray(R.array.m_choice)
-        val tanks = resources.getStringArray(R.array.tangks_choice)
-
-        val adapterOperators = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, operators)
-        val adapterM = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, mChoice)
-        val adapterTanks = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, tanks)
-
-        binding.spinnerTankQc.setAdapter(adapterTanks)
-        binding.spinnerOperatorName.setAdapter(adapterOperators)
-        binding.spinnerM.setAdapter(adapterM)
-
+        UtilityChoiceBindings.bindDropdown(binding.spinnerTankQc, UtilityGroups.TANK)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerOperatorName, UtilityGroups.OPERATOR)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerM, UtilityGroups.PUMP)
     }
 
     override fun onDestroyView() {

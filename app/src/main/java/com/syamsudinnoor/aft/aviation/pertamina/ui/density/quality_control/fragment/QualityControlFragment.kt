@@ -15,6 +15,8 @@ import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.syamsudinnoor.aft.aviation.pertamina.R
+import com.syamsudinnoor.aft.aviation.pertamina.utility.UtilityChoiceBindings
+import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.options.UtilityGroups
 import com.syamsudinnoor.aft.aviation.pertamina.databinding.FragmentQualityControlBinding
 import com.syamsudinnoor.aft.aviation.pertamina.factoryviewmodel.MainViewModelFactory
 import com.syamsudinnoor.aft.aviation.pertamina.factoryviewmodel.ViewModelFactory
@@ -42,7 +44,7 @@ class QualityControlFragment : Fragment() {
 
     private val viewModel: DensityViewModel by viewModels {
         val database = SnoorRoomDatabase.getDatabase(requireContext())
-        val repository = SNoorRepository(database.sNoorDao())
+        val repository = SNoorRepository(database)
         ViewModelFactory(repository)
     }
 
@@ -396,24 +398,10 @@ class QualityControlFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        val resouceOperator = resources.getStringArray(R.array.operator_choice)
-        val resourceTank = resources.getStringArray(R.array.tangks_choice)
-        val numBridger = resources.getStringArray(R.array.bridger_choice)
-        val arrayQuantity = resources.getStringArray(R.array.bridger_quantity_choice)
-
-        val adapterOperator =
-            ArrayAdapter(requireContext(), R.layout.spinner_item_holder, resouceOperator)
-        val adapterTank =
-            ArrayAdapter(requireContext(), R.layout.spinner_item_holder, resourceTank)
-        val adapterBridger =
-            ArrayAdapter(requireContext(),R.layout.spinner_item_holder,numBridger)
-        val adapterQuantity =
-            ArrayAdapter(requireContext(),R.layout.spinner_item_holder,arrayQuantity)
-
-        binding.spinnerOperatorName.setAdapter(adapterOperator)
-        binding.spinnerTankQc.setAdapter(adapterTank)
-        binding.spinnerBridgerNo.setAdapter(adapterBridger)
-        binding.spinnerLiter.setAdapter(adapterQuantity)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerOperatorName, UtilityGroups.OPERATOR)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerTankQc, UtilityGroups.TANK)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerBridgerNo, UtilityGroups.BRIDGER)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerLiter, UtilityGroups.BRIDGER_QUANTITY)
     }
 
     override fun onDestroyView() {

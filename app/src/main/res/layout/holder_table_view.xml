@@ -299,5 +299,14 @@
                 android:textStyle="bold"
                 android:textColor="@color/pmath_text" />
         </TableRow>
+        <TableRow android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:padding="8dp" android:text="@string/vc_inspection_title"
+                android:textSize="@dimen/pmath_label_size" android:textColor="@color/pmath_text_secondary" />
+            <TextView android:id="@+id/row_status_pemeriksaan" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1" android:padding="8dp"
+                android:textSize="@dimen/pmath_body_size" android:textStyle="bold"
+                android:textColor="@color/pmath_text" />
+        </TableRow>
     </TableLayout>
 </LinearLayout>

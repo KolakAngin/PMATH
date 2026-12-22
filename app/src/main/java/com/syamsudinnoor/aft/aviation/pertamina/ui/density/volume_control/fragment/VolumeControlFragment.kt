@@ -1,5 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.ui.density.volume_control.fragment
 
+import android.app.TimePickerDialog
+import android.content.DialogInterface
 import android.icu.util.Calendar
 import android.os.Build
 import android.os.Bundle
@@ -17,6 +19,8 @@ import androidx.annotation.RequiresApi
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.viewModels
 import com.syamsudinnoor.aft.aviation.pertamina.R
+import com.syamsudinnoor.aft.aviation.pertamina.utility.UtilityChoiceBindings
+import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.options.UtilityGroups
 import com.syamsudinnoor.aft.aviation.pertamina.databinding.CardViewHolderBinding
 import com.syamsudinnoor.aft.aviation.pertamina.databinding.FragmentVolumeControlBinding
 import com.syamsudinnoor.aft.aviation.pertamina.databinding.KompartemenHolderBinding
@@ -46,7 +50,7 @@ class VolumeControlFragment : Fragment() {
 
     private val viewModel: VolumeControlViewModel by viewModels{
         val database = SnoorRoomDatabase.getDatabase(requireContext())
-        val dao = SNoorRepository(database.sNoorDao())
+        val dao = SNoorRepository(database)
         ViewModelFactory(dao)
     }
 
@@ -58,10 +62,12 @@ class VolumeControlFragment : Fragment() {
     }
     private val binding get() = _binding!!
 
-    private val _kompartemenStatus :  Array<String> = arrayOf("Depan", "Tengah","Belakang")
 
     //header data
     private var tanggalBongkar : Long? = null
+    private var jamMasuk: String? = null
+    private var jamKeluar: String? = null
+    private var inspectionTimeDialog: TimePickerDialog? = null
     private var aft : String? = null
     private var supplyPoint : String? = null
     private var transportir : String? = null
@@ -106,6 +112,16 @@ class VolumeControlFragment : Fragment() {
         kompartemenView = arrayOf(binding.kompartemen1, binding.kompartemen2, binding.kompartemen3)
         searcHolderView = arrayOf(binding.searchHolder1, binding.searchHolder2, binding.searchHolder3)
         kompartemenView.last().buttonNextKompartemen.visibility = View.GONE
+        kompartemenView.forEach { holder ->
+            fun updateDryStatus() {
+                holder.txtStatusPemeriksaan.text = getString(
+                    R.string.vc_dry_status,
+                    getString(if (holder.checkboxKering.isChecked) R.string.vc_dry else R.string.vc_not_dry)
+                )
+            }
+            holder.checkboxKering.setOnCheckedChangeListener { _, _ -> updateDryStatus() }
+            updateDryStatus()
+        }
 
 
         updateData = arguments?.getParcelable<AnalisaVolumeControlWithDetail?>("UPDATE_DATA")
@@ -159,6 +175,20 @@ class VolumeControlFragment : Fragment() {
             checkValidation("Belakang",binding.kompartemen3)
         }
 
+        binding.buttonJamMasuk.setOnClickListener {
+            showInspectionTimeDialog(jamMasuk, R.string.vc_pick_time_in) { value ->
+                jamMasuk = value
+                renderInspectionTimes()
+            }
+        }
+        binding.buttonJamKeluar.setOnClickListener {
+            showInspectionTimeDialog(jamKeluar, R.string.vc_pick_time_out) { value ->
+                jamKeluar = value
+                renderInspectionTimes()
+            }
+        }
+        renderInspectionTimes()
+
         binding.buttonTangalBongkar.setOnClickListener {
             dateDialog(requireContext()) { year, month, day ->
                 val calendar = Calendar.getInstance().apply {
@@ -176,6 +206,75 @@ class VolumeControlFragment : Fragment() {
         }
 
         return binding.root
+    }
+
+    private fun renderInspectionTimes() {
+        binding.buttonJamMasuk.text = jamMasuk ?: getString(R.string.vc_pick_time_in)
+        binding.buttonJamKeluar.text = jamKeluar ?: getString(R.string.vc_pick_time_out)
+    }
+
+    private fun showInspectionTimeDialog(
+        selected: String?,
+        @androidx.annotation.StringRes title: Int,
+        onSelected: (String?) -> Unit
+    ) {
+        val current = java.util.Calendar.getInstance()
+        val parts = selected?.split(":")
+        val hour = parts?.getOrNull(0)?.toIntOrNull()?.takeIf { it in 0..23 }
+            ?: current.get(java.util.Calendar.HOUR_OF_DAY)
+        val minute = parts?.getOrNull(1)?.toIntOrNull()?.takeIf { it in 0..59 }
+            ?: current.get(java.util.Calendar.MINUTE)
+        inspectionTimeDialog?.dismiss()
+        inspectionTimeDialog = TimePickerDialog(
+            requireContext(), R.style.Theme_Pmath_NativeTimePicker,
+            { _, selectedHour, selectedMinute ->
+                onSelected(String.format(java.util.Locale.ROOT, "%02d:%02d", selectedHour, selectedMinute))
+            },
+            hour, minute, true
+        ).apply {
+            setTitle(title)
+            setButton(DialogInterface.BUTTON_POSITIVE, getString(R.string.pmath_action_ok), this)
+            setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.pmath_action_cancel), this)
+            setButton(DialogInterface.BUTTON_NEUTRAL, getString(R.string.vc_clear_time)) { _, _ ->
+                onSelected(null)
+            }
+            setOnShowListener {
+                val color = androidx.core.content.ContextCompat.getColor(context, R.color.colorPrimary)
+                for (which in intArrayOf(
+                    DialogInterface.BUTTON_POSITIVE, DialogInterface.BUTTON_NEGATIVE, DialogInterface.BUTTON_NEUTRAL
+                )) {
+                    getButton(which)?.setTextColor(color)
+                }
+            }
+            show()
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("vc_jam_masuk", jamMasuk)
+        outState.putString("vc_jam_keluar", jamKeluar)
+        tanggalBongkar?.let { outState.putLong("vc_tanggal_bongkar", it) }
+        _binding?.let { view ->
+            outState.putString("vc_operator", view.spinnerOperator.text.toString())
+            outState.putBooleanArray("vc_kering", kompartemenView.map { it.checkboxKering.isChecked }.toBooleanArray())
+        }
+    }
+
+    override fun onViewStateRestored(savedInstanceState: Bundle?) {
+        super.onViewStateRestored(savedInstanceState)
+        savedInstanceState?.let { state ->
+            jamMasuk = state.getString("vc_jam_masuk")
+            jamKeluar = state.getString("vc_jam_keluar")
+            if (state.containsKey("vc_tanggal_bongkar")) {
+                tanggalBongkar = state.getLong("vc_tanggal_bongkar")
+            }
+            binding.spinnerOperator.setText(state.getString("vc_operator", ""), false)
+            state.getBooleanArray("vc_kering")?.forEachIndexed { index, checked ->
+                kompartemenView.getOrNull(index)?.checkboxKering?.isChecked = checked
+            }
+        }
+        renderInspectionTimes()
     }
 
     private fun setMMFilled(noBridger : String){
@@ -237,7 +336,10 @@ class VolumeControlFragment : Fragment() {
             sopir_bridger_1 = sopirBridger1,
             sopir_bridger_2 = sopirBridger2,
             catatan = note,
-            segel = seals
+            segel = seals,
+            jam_masuk = jamMasuk,
+            jam_keluar = jamKeluar,
+            operator = binding.spinnerOperator.text.toString().trim().takeIf { it.isNotEmpty() }
         )
 
         val detail = mutableListOf<DetailKompartemen>()
@@ -255,7 +357,8 @@ class VolumeControlFragment : Fragment() {
                 density_15 = arrayDensity15[i],
                 liter_15 = arrayLiter15[i],
                 corr_factor = arrayCorrFactor[i],
-                idAnalisa = 0
+                idAnalisa = 0,
+                kering = kompartemenView[i].checkboxKering.isChecked
             )
             detail.add(data)
         }
@@ -274,7 +377,10 @@ class VolumeControlFragment : Fragment() {
                 sopir_bridger_1 = sopirBridger1,
                 sopir_bridger_2 = sopirBridger2,
                 catatan = note,
-                segel = seals
+                segel = seals,
+                jam_masuk = jamMasuk,
+                jam_keluar = jamKeluar,
+                operator = binding.spinnerOperator.text.toString().trim().takeIf { it.isNotEmpty() }
             )
 
             volumeViewModel.updateVolumeControlWithDetail(volumeControlToUpdate, detail)
@@ -292,6 +398,9 @@ class VolumeControlFragment : Fragment() {
     private fun setupUpdateData(data : AnalisaVolumeControlWithDetail){
         tanggalBongkar = data.analisaVolumeControl.tanggal
         kuantitas = data.analisaVolumeControl.kuantitas
+        jamMasuk = data.analisaVolumeControl.jam_masuk
+        jamKeluar = data.analisaVolumeControl.jam_keluar
+        binding.spinnerOperator.setText(data.analisaVolumeControl.operator.orEmpty(), false)
         binding.buttonTangalBongkar.setText(TimeConverter.toReadableDate(data.analisaVolumeControl.tanggal ?: System.currentTimeMillis()))
         binding.spinnerAft.setText(data.analisaVolumeControl.aft ?: "")
         binding.spinnerSupplyPoint.setText(data.analisaVolumeControl.supply_point ?: "")
@@ -322,6 +431,7 @@ class VolumeControlFragment : Fragment() {
             arrayLiter15[index] = i.liter_15
             kompartemenView[index].lvKompartemen1.visibility = View.VISIBLE
             searcHolderView[index].cardViewResult.visibility = View.VISIBLE
+            kompartemenView[index].checkboxKering.isChecked = i.kering
             kompartemenView[index].spinnerKompartemen.setText(i.kompartemen ?: "")
             kompartemenView[index].editTeraKompartemen.setText(i.tera?.toString() ?: "")
             kompartemenView[index].editUkuranSuppyPointKompartemen.setText(i.ukuran_supply_point?.toString() ?: "")
@@ -479,42 +589,24 @@ class VolumeControlFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        val kompartemenAdapter = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, _kompartemenStatus)
-        binding.kompartemen1.spinnerKompartemen.setAdapter(kompartemenAdapter)
-        binding.kompartemen2.spinnerKompartemen.setAdapter(kompartemenAdapter)
-        binding.kompartemen3.spinnerKompartemen.setAdapter(kompartemenAdapter)
-
-
-        val arrayAft = arrayOf("AFT. Syamsudin Noor")
-        val arraySupplyPoint = arrayOf("IT Banjarmasin")
-        val arrayTransportir = arrayOf("PT. Pertamina Patra Niaga")
-        val rMMArray = arrayOf(0.305,0.34,0.25,0.295,0.3)
-        val arrayNoPolisiBridger = resources.getStringArray(R.array.bridger_choice)
-        val arraySpvRsd = resources.getStringArray(R.array.spv_rsd_choice)
-        val arrayQuantityBridger = resources.getStringArray(R.array.bridger_quantity_choice)
-
-
-        val adapterAft = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, arrayAft)
-        val adapterSupplyPoint = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, arraySupplyPoint)
-        val adapterTransportir = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, arrayTransportir)
-        val adapterRMM = ArrayAdapter(requireContext(),R.layout.spinner_item_holder,rMMArray)
-        val adapterNoPolisiBridger = ArrayAdapter(requireContext(),R.layout.spinner_item_holder,arrayNoPolisiBridger)
-        val adapterSpvRsd = ArrayAdapter(requireContext(),R.layout.spinner_item_holder,arraySpvRsd)
-        val adapterQuantityBridger = ArrayAdapter(requireContext(),R.layout.spinner_item_holder,arrayQuantityBridger)
-
-        binding.spinnerAft.setAdapter(adapterAft)
-        binding.spinnerSupplyPoint.setAdapter(adapterSupplyPoint)
-        binding.spinnerTransportir.setAdapter(adapterTransportir)
-        binding.spinnerNoPolisi.setAdapter(adapterNoPolisiBridger)
-        binding.spinnerKuantitas.setAdapter(adapterQuantityBridger)
-        binding.spinnerSpvRsd.setAdapter(adapterSpvRsd)
-
-        binding.kompartemen1.spinnerRMmIKompartemen.setAdapter(adapterRMM)
-        binding.kompartemen2.spinnerRMmIKompartemen.setAdapter(adapterRMM)
-        binding.kompartemen3.spinnerRMmIKompartemen.setAdapter(adapterRMM)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerAft, UtilityGroups.AFT)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerSupplyPoint, UtilityGroups.SUPPLY_POINT)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerTransportir, UtilityGroups.TRANSPORTIR)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerNoPolisi, UtilityGroups.BRIDGER)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerKuantitas, UtilityGroups.BRIDGER_QUANTITY)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerSpvRsd, UtilityGroups.SPV_RSD)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerOperator, UtilityGroups.OPERATOR)
+        UtilityChoiceBindings.bindDropdown(binding.kompartemen1.spinnerKompartemen, UtilityGroups.COMPARTMENT)
+        UtilityChoiceBindings.bindDropdown(binding.kompartemen1.spinnerRMmIKompartemen, UtilityGroups.RMM)
+        UtilityChoiceBindings.bindDropdown(binding.kompartemen2.spinnerKompartemen, UtilityGroups.COMPARTMENT)
+        UtilityChoiceBindings.bindDropdown(binding.kompartemen2.spinnerRMmIKompartemen, UtilityGroups.RMM)
+        UtilityChoiceBindings.bindDropdown(binding.kompartemen3.spinnerKompartemen, UtilityGroups.COMPARTMENT)
+        UtilityChoiceBindings.bindDropdown(binding.kompartemen3.spinnerRMmIKompartemen, UtilityGroups.RMM)
     }
 
     override fun onDestroyView() {
+        inspectionTimeDialog?.dismiss()
+        inspectionTimeDialog = null
         super.onDestroyView()
         _binding = null
     }

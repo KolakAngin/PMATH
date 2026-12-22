@@ -20,6 +20,11 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApp.Splash">
+        <activity
+            android:name=".ui.utility_settings.UtilityDataSettingsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Base.Theme.PMATH" />
         <activity android:windowSoftInputMode="adjustResize"
             android:name=".ui.topping_up.activity.KonsinyasiActivity"
             android:exported="false"

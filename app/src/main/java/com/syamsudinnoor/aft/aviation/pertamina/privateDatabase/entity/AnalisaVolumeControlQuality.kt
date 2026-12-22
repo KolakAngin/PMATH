@@ -24,6 +24,10 @@ data class AnalisaVolumeControlQuality(
     var sopir_bridger_2 : String?,
     var catatan : String?,
     @Embedded(prefix = "segel_")
-    var segel: BridgerSeals = BridgerSeals()
+    var segel: BridgerSeals = BridgerSeals(),
+    /** Jam lokal dalam format HH:mm, tanpa mengubah tanggal bongkar. */
+    var jam_masuk: String? = null,
+    var jam_keluar: String? = null,
+    var operator: String? = null
 
 ) : Parcelable

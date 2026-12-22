@@ -42,7 +42,7 @@ class ToppingUpActivity : AppCompatActivity() {
 
     private val viewModel: ToppingUpViewModel by viewModels {
         val database = SnoorRoomDatabase.Companion.getDatabase(application)
-        val repository = SNoorRepository(database.sNoorDao())
+        val repository = SNoorRepository(database)
         ViewModelFactory(repository)
     }
     override fun onCreate(savedInstanceState: Bundle?) {

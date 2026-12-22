@@ -19,6 +19,8 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.syamsudinnoor.aft.aviation.pertamina.R
 import com.syamsudinnoor.aft.aviation.pertamina.adapter.ItemMenu
+import com.syamsudinnoor.aft.aviation.pertamina.utility.UtilityMenus
+import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.options.*
 import com.syamsudinnoor.aft.aviation.pertamina.adapter.MainAdapter
 import com.syamsudinnoor.aft.aviation.pertamina.factoryviewmodel.ViewModelFactory
 import com.syamsudinnoor.aft.aviation.pertamina.databinding.ActivityDensityBinding
@@ -35,7 +37,7 @@ class DensityActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDensityBinding
     private val viewModel: DensityViewModel by viewModels {
         val database = SnoorRoomDatabase.getDatabase(application)
-        val repository = SNoorRepository(database.sNoorDao())
+        val repository = SNoorRepository(database)
         ViewModelFactory(repository)
     }
 
@@ -63,19 +65,23 @@ class DensityActivity : AppCompatActivity() {
     }
 
     fun rvInitialize(){
-        val menuAdapter = MainAdapter(getItemMenu())
+        val menuAdapter = MainAdapter(arrayListOf())
+        UtilityOptionsRepository(SnoorRoomDatabase.getDatabase(this))
+            .observeChoices(UtilityGroups.MENU_DENSITY).observe(this) {
+                menuAdapter.setFilteredList(UtilityMenus.items(it))
+            }
         binding.rvHolder.adapter = menuAdapter
         binding.rvHolder.layoutManager = GridLayoutManager(this,2)
         binding.rvHolder.setHasFixedSize(true)
 
         menuAdapter.adapterPassItemCallback { itemMenu ->
-            when(itemMenu.name){
-                "Bridger Quality Control" -> {
+            when(itemMenu.code){
+                UtilityMenus.QUALITY_CONTROL -> {
                     val intent = Intent(this, BridgerQualityControlActivity::class.java)
                     startActivity(intent)
                 }
 
-                "Volume Control" -> {
+                UtilityMenus.VOLUME_CONTROL -> {
                     val intent = Intent(this, VolumeControlActivity::class.java)
                     startActivity(intent)
                 }
@@ -94,17 +100,6 @@ class DensityActivity : AppCompatActivity() {
 //        }
 //        return super.onOptionsItemSelected(item)
 //    }
-
-    private fun getItemMenu(): ArrayList<ItemMenu> {
-        val menuName = resources.getStringArray(R.array.holder_name_density)
-        val menuImage = resources.obtainTypedArray(R.array.holder_image_density)
-        val menuList = ArrayList<ItemMenu>()
-        for (i in menuName.indices){
-            val itemMenu = ItemMenu(menuName[i], menuImage.getResourceId(i, -1))
-            menuList.add(itemMenu)
-        }
-        return menuList
-    }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when(item.itemId){

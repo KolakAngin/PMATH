@@ -2,9 +2,9 @@ package com.syamsudinnoor.aft.aviation.pertamina.ui.density.volume_control.fragm
 
 import com.syamsudinnoor.aft.aviation.pertamina.utility.PmathDialog
 
-import ToppingUpPdfGenerator
 import android.Manifest
-import android.app.Dialog
+import android.content.ClipData
+import androidx.appcompat.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -31,17 +31,16 @@ import com.syamsudinnoor.aft.aviation.pertamina.databinding.FragmentDataHolderVo
 import com.syamsudinnoor.aft.aviation.pertamina.factoryviewmodel.MainViewModelFactory
 import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.MainDatabase
 import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.entity.AnalisaVolumeControlWithDetail
-import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.entity.DetailKompartemen
-import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.entity.ToppingUp
 import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.repository.MainRepository
 import com.syamsudinnoor.aft.aviation.pertamina.ui.density.viewmodel.VolumeControlMainViewModel
 import com.syamsudinnoor.aft.aviation.pertamina.ui.density.volume_control.activity_holder.DataShowActivity
-import com.syamsudinnoor.aft.aviation.pertamina.utility.AnalisaVolumeControlPdfGenerator
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.syamsudinnoor.aft.aviation.pertamina.utility.VolumeControlReportExporter
+import com.syamsudinnoor.aft.aviation.pertamina.utility.VolumeControlReportType
 import com.syamsudinnoor.aft.aviation.pertamina.utility.DialogHolder.dateDialog
 import com.syamsudinnoor.aft.aviation.pertamina.utility.DialogHolder.timeDialog
 import com.syamsudinnoor.aft.aviation.pertamina.utility.TimeConverter
-import com.syamsudinnoor.aft.aviation.pertamina.utility.numberFormatter
-import com.syamsudinnoor.aft.aviation.pertamina.utility.showLoadingCustom
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -61,15 +60,32 @@ class DataHolderVolumeControlFragment : Fragment() {
     }
 
     private lateinit var adapter: VolumeControlAdapter
-    private lateinit var dataReport : List<AnalisaVolumeControlWithDetail>
+    private var dataReport: List<AnalisaVolumeControlWithDetail> = emptyList()
+    private var pendingReportType: VolumeControlReportType? = null
+    private var reportDialog: AlertDialog? = null
+    private var loadingDialog: PmathDialog? = null
+    private var isGeneratingPdf = false
 
     private val requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()){
             isGranted : Boolean ->
-        if (isGranted){
-            startPdfGeneration()
-        }else{
-            Toast.makeText(requireContext(), "Izin penyimpanan dibutuhkan untuk menyimpan PDF.", Toast.LENGTH_LONG).show()
+        val reportType = pendingReportType
+        pendingReportType = null
+        if (isGranted && reportType != null) {
+            startPdfGeneration(reportType)
+        } else if (!isGranted) {
+            Toast.makeText(context, R.string.vc_report_storage_permission, Toast.LENGTH_LONG).show()
         }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val reportName = savedInstanceState?.getString("pending_volume_report")
+        pendingReportType = VolumeControlReportType.entries.firstOrNull { it.name == reportName }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        pendingReportType?.let { outState.putString("pending_volume_report", it.name) }
     }
 
     @RequiresApi(Build.VERSION_CODES.N)
@@ -89,6 +105,7 @@ class DataHolderVolumeControlFragment : Fragment() {
         }
         binding.recycleViewDataHolder.layoutManager = LinearLayoutManager(requireContext())
         binding.recycleViewDataHolder.adapter = adapter
+        binding.buttonSave.isEnabled = false
 
 
         viewModel.allVolumeControlWithDetail.observe(viewLifecycleOwner){
@@ -100,7 +117,7 @@ class DataHolderVolumeControlFragment : Fragment() {
                 binding.recycleViewDataHolder.visibility = View.GONE
                 binding.txtNoData.visibility = View.VISIBLE
             }else{
-                binding.buttonSave.isEnabled = true
+                binding.buttonSave.isEnabled = !isGeneratingPdf
                 binding.recycleViewDataHolder.visibility = View.VISIBLE
                 binding.txtNoData.visibility = View.GONE
             }
@@ -123,7 +140,7 @@ class DataHolderVolumeControlFragment : Fragment() {
         }
 
         binding.buttonSave.setOnClickListener {
-            checkPermissionAndGeneratePdf()
+            showReportPicker()
         }
 
         // Inflate the layout for this fragment
@@ -131,33 +148,62 @@ class DataHolderVolumeControlFragment : Fragment() {
     }
 
 
-    private fun startPdfGeneration() {
-        val sampleData = dataReport
+    private fun showReportPicker() {
+        if (isGeneratingPdf || reportDialog?.isShowing == true) return
+        if (dataReport.isEmpty()) {
+            Toast.makeText(context, R.string.vc_report_empty, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val reportTypes = VolumeControlReportType.entries
+        reportDialog = MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Pmath_ReportPicker)
+            .setTitle(R.string.vc_report_picker_title)
+            .setItems(reportTypes.map { getString(it.titleRes) }.toTypedArray()) { _, position ->
+                checkPermissionAndGeneratePdf(reportTypes[position])
+            }
+            .setNegativeButton(R.string.pmath_action_cancel, null)
+            .create()
+            .also { dialog ->
+                dialog.setOnDismissListener { reportDialog = null }
+                dialog.show()
+            }
+    }
 
+    private fun startPdfGeneration(reportType: VolumeControlReportType) {
+        if (isGeneratingPdf || _binding == null) return
+        val reportData = dataReport.toList()
+        if (reportData.isEmpty()) {
+            Toast.makeText(context, R.string.vc_report_empty, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val appContext = requireContext().applicationContext
+        isGeneratingPdf = true
         binding.buttonSave.isEnabled = false
-        showLoadingCustom(viewLifecycleOwner,requireContext(),viewModel.isLoading)
+        val progressDialog = PmathDialog(requireContext()).apply {
+            requestWindowFeature(Window.FEATURE_NO_TITLE)
+            setContentView(R.layout.progres_bar_custom)
+            setCancelable(false)
+            show()
+        }
+        loadingDialog = progressDialog
 
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 viewModel.loadingStatus(true)
-                val pdfToUri = withContext(Dispatchers.IO){
-                    val pdfGenerator = AnalisaVolumeControlPdfGenerator()
-                    pdfGenerator.generatePdf(requireContext(), sampleData)
+                val pdfUri = withContext(Dispatchers.IO) {
+                    VolumeControlReportExporter().export(appContext, reportData, reportType)
                 }
-                if (pdfToUri != null) {
-                    Toast.makeText(requireContext(), "PDF berhasil disimpan di folder Download!", Toast.LENGTH_SHORT).show()
-                    sharePdf(pdfToUri)
-                }
-                binding.buttonSave.isEnabled = true
+                Toast.makeText(appContext, R.string.vc_report_saved, Toast.LENGTH_SHORT).show()
+                sharePdf(pdfUri)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Toast.makeText(appContext, appContext.getString(R.string.vc_report_failed, error.message.orEmpty()), Toast.LENGTH_LONG).show()
+            } finally {
+                progressDialog.dismiss()
+                if (loadingDialog === progressDialog) loadingDialog = null
+                isGeneratingPdf = false
+                _binding?.buttonSave?.isEnabled = dataReport.isNotEmpty()
                 viewModel.loadingStatus(false)
-            }catch (e : Exception){
-                Toast.makeText(requireContext(), "Gagal membuat PDF : ${e.message}.", Toast.LENGTH_SHORT).show()
-                binding.buttonSave.isEnabled = true
-                viewModel.loadingStatus(false)
-            }finally {
-                binding.buttonSave.isEnabled = true
-                viewModel.loadingStatus(false)
-                false
             }
         }
     }
@@ -167,13 +213,14 @@ class DataHolderVolumeControlFragment : Fragment() {
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "application/pdf"
             putExtra(Intent.EXTRA_STREAM, uri)
+            clipData = ClipData.newRawUri("PDF", uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         // Menampilkan chooser agar pengguna bisa memilih aplikasi
-        startActivity(Intent.createChooser(shareIntent, "Bagikan PDF melalui..."))
+        startActivity(Intent.createChooser(shareIntent, getString(R.string.vc_report_share)))
     }
 
-    private fun checkPermissionAndGeneratePdf() {
+    private fun checkPermissionAndGeneratePdf(reportType: VolumeControlReportType) {
         // Hanya perlu cek permission untuk Android 9 ke bawah
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
             when {
@@ -182,16 +229,17 @@ class DataHolderVolumeControlFragment : Fragment() {
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
                 ) == PackageManager.PERMISSION_GRANTED -> {
                     // Izin sudah ada
-                    startPdfGeneration()
+                    startPdfGeneration(reportType)
                 }
                 else -> {
                     // Minta izin
+                    pendingReportType = reportType
                     requestPermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
                 }
             }
         } else {
             // Untuk Android 10+, tidak perlu permission khusus untuk menyimpan ke Download
-            startPdfGeneration()
+            startPdfGeneration(reportType)
         }
     }
 
@@ -342,6 +390,10 @@ class DataHolderVolumeControlFragment : Fragment() {
 
 
     override fun onDestroyView() {
+        reportDialog?.dismiss()
+        reportDialog = null
+        loadingDialog?.dismiss()
+        loadingDialog = null
         super.onDestroyView()
         _binding = null
 

@@ -25,7 +25,7 @@ import com.syamsudinnoor.aft.aviation.pertamina.ui.flashlight.FlashLightActivity
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
     private val viewModel : LoginViewModel by viewModels {
-        val repository = SNoorRepository(SnoorRoomDatabase.getDatabase(this).sNoorDao())
+        val repository = SNoorRepository(SnoorRoomDatabase.getDatabase(this))
         ViewModelFactory(repository)
     }
     override fun onCreate(savedInstanceState: Bundle?) {

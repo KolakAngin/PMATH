@@ -29,12 +29,15 @@ import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat.getSystemService
 import androidx.fragment.app.viewModels
 import com.syamsudinnoor.aft.aviation.pertamina.R
+import com.syamsudinnoor.aft.aviation.pertamina.utility.UtilityChoiceBindings
+import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.options.UtilityGroups
 import com.syamsudinnoor.aft.aviation.pertamina.databinding.CardViewHolderBinding
 import com.syamsudinnoor.aft.aviation.pertamina.databinding.FragmentToppingUpInputBinding
 import com.syamsudinnoor.aft.aviation.pertamina.factoryviewmodel.MainViewModelFactory
 import com.syamsudinnoor.aft.aviation.pertamina.factoryviewmodel.ViewModelFactory
 import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.MainDatabase
 import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.SnoorRoomDatabase
+import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.strapping.*
 import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.entity.ToppingUp
 import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.repository.MainRepository
 import com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.repository.SNoorRepository
@@ -64,13 +67,13 @@ class ToppingUpInputFragment : Fragment() {
 
     private var statusRefeuller : String? = null
 
-    private var statusLiterBefore : Double = 0.0
-    private var statusLiterAfter : Double = 0.0
+    private var beforeLookup: StrappingLookup? = null
+    private var afterLookup: StrappingLookup? = null
 
 
     private val viewModel: ToppingUpViewModel by viewModels {
         val database = SnoorRoomDatabase.getDatabase(requireContext())
-        val repository = SNoorRepository(database.sNoorDao())
+        val repository = SNoorRepository(database)
         ViewModelFactory(repository)
     }
 
@@ -120,6 +123,7 @@ class ToppingUpInputFragment : Fragment() {
         }
 
         validateInput()
+        observeStrapping()
         searchToppingUp()
 
         binding.buttonStartTime.setOnClickListener {
@@ -251,6 +255,10 @@ class ToppingUpInputFragment : Fragment() {
 
     private fun insertData(){
 
+        if (beforeLookup?.liter == null || afterLookup?.liter == null) {
+            Toast.makeText(context, R.string.strapping_calculate_first, Toast.LENGTH_SHORT).show()
+            return
+        }
         val topping = binding.editToppingVolume.text.toString()
         if (topping == "" || hourStart == null || hourEnd == null || duration == null){
             Toast.makeText(requireContext(), "Data tidak lengkap", Toast.LENGTH_SHORT).show()
@@ -357,264 +365,158 @@ class ToppingUpInputFragment : Fragment() {
 
     }
 
+    private fun selectedAsset(): StrappingAsset? =
+        viewModel.refuellers.value?.firstOrNull { it.displayName == binding.spinnerRefeuller.text.toString() }
+
+    private fun observeStrapping() {
+        viewModel.refuellers.observe(viewLifecycleOwner) { assets ->
+            binding.spinnerRefeuller.setAdapter(ArrayAdapter(requireContext(), R.layout.spinner_item_holder, assets.map { it.displayName }))
+            validateDippingInputs()
+        }
+        viewModel.tanks.observe(viewLifecycleOwner) { assets ->
+            binding.spinnerTankQc.setAdapter(ArrayAdapter(requireContext(), R.layout.spinner_item_holder, assets.map { it.displayName }))
+        }
+        viewModel.result.observe(viewLifecycleOwner) { result ->
+            if (result != null && result.asset.code == selectedAsset()?.code &&
+                result.requestedValue == binding.editTextMm.text.toString().toDoubleOrNull()) {
+                beforeLookup = result
+                if (result.liter != null) {
+                    sisaDipping = result.requestedValue.toInt()
+                    renderStrapping(binding.cardView1, result, false)
+                } else showMissingStrapping(binding.cardView1)
+                updateSaveAvailability()
+            }
+        }
+        viewModel.resultAfter.observe(viewLifecycleOwner) { result ->
+            if (result != null && result.asset.code == selectedAsset()?.code &&
+                result.requestedValue == binding.editDippingAfterTopping.text.toString().toDoubleOrNull()) {
+                afterLookup = result
+                if (result.liter != null) {
+                    hasilDipstik = result.requestedValue
+                    renderStrapping(binding.cardView2, result, true)
+                } else showMissingStrapping(binding.cardView2)
+                updateSaveAvailability()
+            }
+        }
+        binding.buttonSave.isEnabled = false
+    }
+
     private fun searchToppingUp() {
-
-
-        binding.buttonSearch.setOnClickListener {
-
-            val imm = requireContext().getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-            imm.hideSoftInputFromWindow(binding.editTextMm.windowToken, 0)
-
-            val cardView = binding.cardView1
-            cardView.cardViewResult.setBackgroundResource(R.drawable.normal_card_background)
-
-            val value = binding.editTextMm.text.toString().toDouble()
-            sisaDipping = value.toInt()
-
-            val statusKirim = "before"
-            searchForToppingUp(value,statusKirim,cardView)
-            binding.viewHide.visibility = View.VISIBLE
-        }
+        binding.buttonSearch.setOnClickListener { searchStrapping(false) }
         binding.buttonSearch2.setOnClickListener {
-            val imm = requireContext().getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-            imm.hideSoftInputFromWindow(binding.editDippingAfterTopping.windowToken, 0)
-            val cardView = binding.cardView2
-            cardView.cardViewResult.setBackgroundResource(R.drawable.normal_card_background)
-            val value = binding.editDippingAfterTopping.text.toString().toDouble()
-            hasilDipstik = value
-            val statusKirim = "after"
-
-            searchForToppingUp(value,statusKirim,cardView)
+            // Saat mengedit record, dipping awal tetap harus terselesaikan dari input tersimpan.
+            if (beforeLookup?.liter == null) searchStrapping(false)
+            searchStrapping(true)
         }
     }
 
-    private fun searchForToppingUp(value : Double ,status: String,cardView: CardViewHolderBinding){
-        when(statusRefeuller){
-            "SNR 17" -> {
-                if (status == "before"){
-                    statusLiterBefore = binding.editTextMm.text.toString().toDouble()
-                    sisaDipping = statusLiterBefore.toInt()
-
-
-                }else{
-                    statusLiterAfter = binding.editDippingAfterTopping.text.toString().toDouble()
-                    hasilDipstik = statusLiterAfter
-                }
-
-            }
-            "SNR 19" -> {
-                if (status == "before"){
-                    statusLiterBefore = binding.editTextMm.text.toString().toDouble()
-                    sisaDipping = statusLiterBefore.toInt()
-
-                }else{
-                    statusLiterAfter = binding.editDippingAfterTopping.text.toString().toDouble()
-                    hasilDipstik = statusLiterAfter
-                }
-            }
-            "SNR 20" -> when{status == "before" -> viewModel.getSnr20(value) else -> viewModel.getSnr20After(value)}
-            "SNR 21" -> when{status == "before" -> viewModel.getSnr21(value) else -> viewModel.getSnr21After(value)}
-            "SNR 22" -> when{status == "before" -> viewModel.getSnr22(value) else -> viewModel.getSnr22After(value)}
-            else -> {}
+    private fun searchStrapping(after: Boolean) {
+        val asset = selectedAsset()
+        val field = if (after) binding.editDippingAfterTopping else binding.editTextMm
+        val value = field.text.toString().toDoubleOrNull()
+        if (asset == null || !StrappingInput.isValid(value, asset.inputUnit) ||
+            (!after && (value!! > Int.MAX_VALUE || value % 1.0 != 0.0))) {
+            Toast.makeText(context, R.string.strapping_invalid_input, Toast.LENGTH_SHORT).show()
+            return
         }
-        if (status == "before"){
-            setupToppingUp(cardView)
-            statusToppingUp(cardView,status)
-            binding.viewHide.visibility = View.VISIBLE
-        }
-        else{
-            setupToppingUpAfter(cardView)
-            statusToppingUp(cardView,status)
-            binding.buttonSave.isEnabled = true
-        }
-
+        (requireContext().getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager)
+            .hideSoftInputFromWindow(field.windowToken, 0)
+        binding.viewHide.visibility = View.VISIBLE
+        viewModel.search(asset, value!!, after)
     }
 
-    
     fun validateInput() {
-
-        binding.spinnerRefeuller.addTextChangedListener(helperSettingEditText { s ->
-            if (s.isNotEmpty()) {
-                statusRefeuller = s
-                viewModel.onRefeullerSelected(true)
-                if (s == "SNR 17" || s == "SNR 19") {
-                    binding.containterMM.hint = getString(R.string.inset_liter)
-                } else {
-                    binding.containterMM.hint = getString(R.string.insert_mm)
-                }
-            } else {
-                viewModel.onRefeullerSelected(false)
-            }
+        binding.spinnerRefeuller.addTextChangedListener(helperSettingEditText { value ->
+            statusRefeuller = value
+            beforeLookup = null
+            afterLookup = null
+            viewModel.clearResults()
+            binding.cardView1.tableViewResult.visibility = View.GONE
+            binding.cardView2.tableViewResult.visibility = View.GONE
+            validateDippingInputs()
         })
-
-        binding.editTextMm.addTextChangedListener(helperSettingEditText { s ->
-            if (s.isNotEmpty()){
-                viewModel.onMMValid(true)
-                viewModel.onSessionSelected(true)
-            }else{
-                viewModel.onMMValid(false)
-                viewModel.onSessionSelected(false)
-            }
+        binding.editTextMm.addTextChangedListener(helperSettingEditText {
+            beforeLookup = null
+            binding.cardView1.tableViewResult.visibility = View.GONE
+            validateDippingInputs()
         })
-
-        binding.editDippingAfterTopping.addTextChangedListener(helperSettingEditText { s ->
-            if (s.isNotEmpty()){
-                viewModel.onMM2Valid(true)
-            }else{
-                viewModel.onMM2Valid(false)
-            }
+        binding.editDippingAfterTopping.addTextChangedListener(helperSettingEditText {
+            afterLookup = null
+            binding.cardView2.tableViewResult.visibility = View.GONE
+            validateDippingInputs()
         })
-
     }
 
-    private fun setupToppingUp(cardView : CardViewHolderBinding) {
-
-        viewModel.snr20.observe(viewLifecycleOwner){ liter ->
-            if(liter != null){
-                statusLiterBefore = liter.liter!!
-                //sisaDipping = statusLiterBefore.toInt()
-                statusToppingUp(cardView)
-            }else{
-                cardView.imgResultIcon.visibility = View.VISIBLE
-                cardView.tableViewResult.visibility = View.GONE
-                cardView.imgResultIcon.setImageResource(R.drawable.not_found)
-            }
-
-        }
-
-        viewModel.snr21.observe(viewLifecycleOwner){liter ->
-            if (liter != null){
-                statusLiterBefore = liter.liter!!
-                //sisaDipping = statusLiterBefore.toInt()
-                statusToppingUp(cardView)
-            }else{
-                cardView.imgResultIcon.visibility = View.VISIBLE
-                cardView.tableViewResult.visibility = View.GONE
-                cardView.imgResultIcon.setImageResource(R.drawable.not_found)
-            }
-        }
-
-        viewModel.snr22.observe(viewLifecycleOwner){liter ->
-            if (liter != null){
-                statusLiterBefore = liter.liter!!
-               // sisaDipping = statusLiterBefore.toInt()
-                statusToppingUp(cardView)
-            }else{
-                cardView.imgResultIcon.visibility = View.VISIBLE
-                cardView.tableViewResult.visibility = View.GONE
-                cardView.imgResultIcon.setImageResource(R.drawable.not_found)
-            }
-        }
-
+    private fun validateDippingInputs() {
+        val asset = selectedAsset()
+        binding.containterMM.setHint(if (asset?.inputUnit == StrappingInputUnit.LITER) R.string.inset_liter else R.string.insert_mm)
+        binding.editDippingAfterTopping.hint = getString(
+            if (asset?.inputUnit == StrappingInputUnit.LITER) R.string.inset_liter else R.string.insert_mm
+        )
+        val before = binding.editTextMm.text.toString().toDoubleOrNull()
+        val after = binding.editDippingAfterTopping.text.toString().toDoubleOrNull()
+        val beforeValid = asset != null && StrappingInput.isValid(before, asset.inputUnit) &&
+            before!! <= Int.MAX_VALUE && before % 1.0 == 0.0
+        val afterValid = asset != null && StrappingInput.isValid(after, asset.inputUnit)
+        viewModel.onRefeullerSelected(asset != null)
+        viewModel.onSessionSelected(true)
+        viewModel.onMMValid(beforeValid)
+        viewModel.onMM2Valid(afterValid && beforeValid)
+        updateSaveAvailability()
     }
 
-    private fun setupToppingUpAfter(cardView : CardViewHolderBinding) {
-
-        viewModel.snr20After.observe(viewLifecycleOwner){ liter ->
-            if(liter != null){
-                statusLiterAfter = liter.liter!!
-                //hasilDipstik = statusLiterAfter
-                statusToppingUp(cardView,"after")
-            }else{
-                cardView.imgResultIcon.visibility = View.VISIBLE
-                cardView.tableViewResult.visibility = View.GONE
-                cardView.imgResultIcon.setImageResource(R.drawable.not_found)
-            }
-
-        }
-
-        viewModel.snr21After.observe(viewLifecycleOwner){liter ->
-            if (liter != null){
-                statusLiterAfter = liter.liter!!
-                //hasilDipstik = statusLiterAfter
-                statusToppingUp(cardView,"after")
-            }else{
-                cardView.imgResultIcon.visibility = View.VISIBLE
-                cardView.tableViewResult.visibility = View.GONE
-                cardView.imgResultIcon.setImageResource(R.drawable.not_found)
-            }
-        }
-
-        viewModel.snr22After.observe(viewLifecycleOwner){liter ->
-            if (liter != null){
-                statusLiterAfter = liter.liter!!
-                //hasilDipstik = statusLiterAfter
-                statusToppingUp(cardView,"after")
-            }else{
-                cardView.imgResultIcon.visibility = View.VISIBLE
-                cardView.tableViewResult.visibility = View.GONE
-                cardView.imgResultIcon.setImageResource(R.drawable.not_found)
-            }
-        }
-
+    private fun updateSaveAvailability() {
+        binding.buttonSave.isEnabled = beforeLookup?.liter != null && afterLookup?.liter != null
     }
 
-    private fun statusToppingUp(cardView : CardViewHolderBinding,status : String = "before"){
-        cardView.imgResultIcon.visibility = View.GONE
-        cardView.tableViewResult.visibility = View.VISIBLE
+    private fun showMissingStrapping(card: CardViewHolderBinding) {
+        card.imgResultIcon.setImageResource(R.drawable.not_found)
+        card.imgResultIcon.visibility = View.VISIBLE
+        card.tableViewResult.visibility = View.GONE
+    }
 
-        val maxCaps = when{
-            statusRefeuller == "SNR 17" || statusRefeuller == "SNR 21" || statusRefeuller == "SNR 22" -> CONST_17_21_22
-            else -> CONST_19_20
+    private fun renderStrapping(card: CardViewHolderBinding, result: StrappingLookup, after: Boolean) {
+        val volume = result.liter ?: return
+        val capacity = result.asset.capacityLiters
+        card.imgResultIcon.visibility = View.GONE
+        card.tableViewResult.visibility = View.VISIBLE
+        card.row1Header.setText(R.string.dipping_result_tank)
+        card.row1Body.text = getString(R.string.liter_holder, numberFormatter(volume))
+        card.row2Header.setText(R.string.max_capacity_tank)
+        card.row2Body.text = capacity?.let { getString(R.string.liter_holder, numberFormatter(it)) }
+            ?: getString(R.string.strapping_unconfigured)
+        card.row3Header.visibility = if (after) View.GONE else View.VISIBLE
+        card.row3Body.visibility = if (after) View.GONE else View.VISIBLE
+        card.row3Header.setText(R.string.decision_topping_up)
+        card.row4Header.setText(if (after) R.string.ullage_tank else R.string.recomendation)
+        var background = R.drawable.normal_card_background
+        if (capacity == null) {
+            card.row3Body.setText(R.string.strapping_unconfigured)
+            card.row4Body.setText(R.string.strapping_unconfigured)
+        } else {
+            val percent = volume / capacity * 100
+            card.row3Body.setText(when {
+                volume > capacity -> R.string.strapping_over_capacity
+                percent >= 50 -> R.string.strapping_topping_not_needed
+                percent >= 25 -> R.string.strapping_topping_soon
+                else -> R.string.strapping_topping_now
+            })
+            card.row4Body.text = formatterNumber((capacity - volume).coerceAtLeast(0.0))
+            background = when {
+                volume > capacity -> R.drawable.red_card_background
+                percent >= 50 -> R.drawable.green_card_background
+                percent >= 25 -> R.drawable.yellow_card_background
+                else -> R.drawable.red_card_background
+            }
         }
-
-        val usesLiter = when{ status == "before" -> statusLiterBefore else -> statusLiterAfter}
-
-        val ullage : Double = maxCaps - usesLiter
-
-
-        val decision = (usesLiter / maxCaps) * 100
-        val textDecision = when{
-            decision >= 50 ->"Belum butuh Topping Up"
-            decision >= 25 -> "Akan butuh Topping Up"
-            else -> "Secepatnya Topping Up"
-        }
-
-        cardView.row1Header.text = resources.getString(R.string.dipping_result_tank)
-        cardView.row1Body.text = getString(R.string.liter_holder, numberFormatter(usesLiter))
-        cardView.row2Header.text = getString(R.string.max_capacity_tank)
-        cardView.row2Body.text = getString(R.string.liter_holder, numberFormatter(maxCaps))
-
-
-        if (status == "before"){
-            cardView.row3Header.text = resources.getString(R.string.decision_topping_up)
-            cardView.row3Body.text = textDecision
-            cardView.row4Header.text = getString(R.string.recomendation)
-        }else{
-            cardView.row3Header.visibility = View.GONE
-            cardView.row3Body.visibility = View.GONE
-            cardView.row4Header.text = getString(R.string.ullage_tank)
-        }
-        cardView.row4Body.text = formatterNumber(ullage)
-
-
-        when{
-            decision >= 50 -> cardView.cardViewResult.setBackgroundResource(R.drawable.green_card_background)
-
-            decision >= 25 -> cardView.cardViewResult.setBackgroundResource(R.drawable.yellow_card_background)
-
-            else -> cardView.cardViewResult.setBackgroundResource(R.drawable.red_card_background)
-        }
-
+        card.cardViewResult.setBackgroundResource(background)
     }
 
 
-        override fun onResume() {
-            super.onResume()
-            val refeullers = resources.getStringArray(R.array.refeullers_choice)
-            val operators = resources.getStringArray(R.array.operator_choice)
-            val mChoice = resources.getStringArray(R.array.m_choice)
-            val tanks = resources.getStringArray(R.array.tangks_choice)
-
-            val adapterOperators = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, operators)
-            val adapterRefeulers = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, refeullers)
-            val adapterM = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, mChoice)
-            val adapterTanks = ArrayAdapter(requireContext(), R.layout.spinner_item_holder, tanks)
-
-            binding.spinnerTankQc.setAdapter(adapterTanks)
-            binding.spinnerOperatorName.setAdapter(adapterOperators)
-            binding.spinnerRefeuller.setAdapter(adapterRefeulers)
-            binding.spinnerM.setAdapter(adapterM)
+    override fun onResume() {
+        super.onResume()
+        UtilityChoiceBindings.bindDropdown(binding.spinnerOperatorName, UtilityGroups.OPERATOR)
+        UtilityChoiceBindings.bindDropdown(binding.spinnerM, UtilityGroups.PUMP)
     }
 
     override fun onDestroyView() {
@@ -631,8 +533,6 @@ class ToppingUpInputFragment : Fragment() {
         }
 
         const val APP_NAME = "APP_NAME"
-        private const val CONST_17_21_22 = 24500.0
-        private const val CONST_19_20 = 25000.0
 
         private const val STATUS = "topping up"
 

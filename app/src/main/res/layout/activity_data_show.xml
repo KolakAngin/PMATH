@@ -328,6 +328,7 @@
                         android:textColor="@color/pmath_text" />
                 </TableRow>
             </TableLayout>
+            <include android:id="@+id/inspection_summary" layout="@layout/view_volume_inspection_summary" />
             <include android:id="@+id/seal_summary" layout="@layout/view_bridger_seal_summary" />
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_data_kompartemen"

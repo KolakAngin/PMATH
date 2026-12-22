@@ -7,5 +7,6 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class ItemMenu(
     val name : String,
-    val icon : Int
+    val icon : Int,
+    val code: String
 ) : Parcelable

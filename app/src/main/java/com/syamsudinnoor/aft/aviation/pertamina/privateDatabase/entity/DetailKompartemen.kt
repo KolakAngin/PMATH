@@ -1,6 +1,7 @@
 package com.syamsudinnoor.aft.aviation.pertamina.privateDatabase.entity
 
 import android.os.Parcelable
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
@@ -30,5 +31,7 @@ data class DetailKompartemen(
     var selisih_liter : Double?,
     var corr_factor : Double?,
     var density_15 : Double?,
-    var liter_15 : Double?
+    var liter_15 : Double?,
+    @ColumnInfo(defaultValue = "0")
+    var kering: Boolean = false
 ) : Parcelable
